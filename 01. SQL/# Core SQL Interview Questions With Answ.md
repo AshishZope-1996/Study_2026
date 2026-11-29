@@ -2,6 +2,8 @@
 
 ## Part 1: Basics
 
+---
+
 1. **What is SQL?**
 - SQL stands for *Structured Query Language*.
 - It is used to read and manage data in relational databases.
