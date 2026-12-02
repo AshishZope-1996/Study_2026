@@ -1,12 +1,13 @@
-# PySpark Data Ingestion and Export
+<!-- # PySpark Data Ingestion and Export -->
 
-<!-- *30 practical interview questions with PySpark DataFrame examples* -->
+# PySpark interview questions with answers: 
+<!-- Data ingestion and export -->
 <!-- 
 **By Ashish Zope · The Data Engineer**  
 Instagram: [@decode.dataengineer](https://www.instagram.com/decode.dataengineer/)  
 LinkedIn: [Ashish Zope](https://www.linkedin.com/in/ashish-zope-627628169/)
 
-> **Compatibility:** Apache Spark 3.x DataFrame API. Replace sample paths and connection settings with values from your environment. The Delta examples require Delta Lake to be installed and configured for the Spark version in use.
+> Examples use the Spark 3.x DataFrame API. Replace paths and connection settings with your own. JDBC and Delta examples require their respective drivers or libraries.
 
 ## Table of Contents
 
@@ -17,29 +18,25 @@ LinkedIn: [Ashish Zope](https://www.linkedin.com/in/ashish-zope-627628169/)
 - [4. JDBC and Delta Lake](#4-jdbc-and-delta-lake)
 - [Quick reference](#quick-reference)
 
-## Setup and conventions
+## Setup
 
-Run this setup once in a PySpark session. The examples use the `employee_df` DataFrame for writes and some transformations. File paths are examples; files must exist at the specified locations.
+Run once before the examples. The paths used below are placeholders.
 
 ```python
 import os
 from datetime import date
 from decimal import Decimal
 
-from pyspark.sql import SparkSession
+from pyspark.sql import SparkSession, Window
 from pyspark.sql import functions as F
 from pyspark.sql import types as T
 
-spark = (
-    SparkSession.builder
-    .appName("DataIngestionInterview")
-    .getOrCreate()
-)
+spark = SparkSession.builder.appName("DataIngestionInterview").getOrCreate()
 
 employee_schema = T.StructType(
     [
-        T.StructField("emp_id", T.IntegerType(), False),
-        T.StructField("emp_name", T.StringType(), False),
+        T.StructField("emp_id", T.IntegerType(), True),
+        T.StructField("emp_name", T.StringType(), True),
         T.StructField("salary", T.DecimalType(12, 2), True),
         T.StructField("department", T.StringType(), True),
         T.StructField("joining_date", T.DateType(), True),
@@ -54,25 +51,16 @@ employee_data = [
 
 employee_df = spark.createDataFrame(employee_data, employee_schema)
 
-sales_schema = T.StructType(
-    [
-        T.StructField("sale_id", T.IntegerType(), False),
-        T.StructField("sale_date", T.DateType(), False),
-        T.StructField("product", T.StringType(), False),
-        T.StructField("amount", T.DoubleType(), False),
-    ]
-)
-
 sales_df = spark.createDataFrame(
     [
         (1, date(2026, 12, 1), "Laptop", 1200.0),
         (2, date(2026, 12, 2), "Mobile", 800.0),
     ],
-    sales_schema,
+    ["sale_id", "sale_date", "product", "amount"],
 )
 ```
 
-For production ingestion, prefer an explicit schema over `inferSchema`. Spark DataFrames are unordered; use `orderBy` when output order matters. `show()` is for inspecting small samples, not exporting complete datasets to the driver. -->
+For production, prefer an explicit schema. DataFrame row order is undefined unless you use `orderBy`. -->
 
 ## 1. Reading data
 
@@ -81,16 +69,6 @@ For production ingestion, prefer an explicit schema over `inferSchema`. Spark Da
 **Scenario:** Load an employee extract while keeping column types predictable.
 
 ```python
-employee_schema = T.StructType(
-    [
-        T.StructField("emp_id", T.IntegerType(), True),
-        T.StructField("emp_name", T.StringType(), True),
-        T.StructField("salary", T.DecimalType(12, 2), True),
-        T.StructField("department", T.StringType(), True),
-        T.StructField("joining_date", T.DateType(), True),
-    ]
-)
-
 employees_csv_df = (
     spark.read
     .schema(employee_schema)
@@ -103,7 +81,7 @@ employees_csv_df = (
 employees_csv_df.printSchema()
 ```
 
-**Why:** An explicit schema avoids the extra scan and inconsistent type guesses associated with schema inference. `FAILFAST` stops on malformed records rather than silently accepting them.
+<!-- > **Why:** An explicit schema avoids the extra scan and inconsistent type guesses associated with schema inference. `FAILFAST` stops on malformed records rather than silently accepting them. -->
 
 ### Question 2: How do you read a delimited file that uses a pipe character?
 
@@ -120,7 +98,7 @@ pipe_df = (
 )
 ```
 
-**Why:** The CSV reader supports custom separators. A pipe-delimited file can still be read with the CSV data source.
+<!-- > **Why:** The CSV reader supports custom separators. A pipe-delimited file can still be read with the CSV data source. -->
 
 ### Question 3: How do you read all CSV files from a directory?
 
@@ -136,7 +114,7 @@ daily_employees_df = (
 )
 ```
 
-**Why:** Spark reads matching files under the directory as one logical DataFrame. Ensure the files share compatible structure.
+<!-- > **Why:** Spark reads matching files under the directory as one logical DataFrame. Ensure the files share compatible structure. -->
 
 ### Question 4: How do you read files matching a wildcard?
 
@@ -152,7 +130,7 @@ wildcard_employees_df = (
 )
 ```
 
-**Why:** Hadoop-compatible file systems support glob patterns. For cloud storage, verify the path and credentials for the configured filesystem connector.
+<!-- > **Why:** Hadoop-compatible file systems support glob patterns. For cloud storage, verify the path and credentials for the configured filesystem connector. -->
 
 ### Question 5: How do you read line-delimited JSON?
 
@@ -167,7 +145,7 @@ employees_json_df = (
 )
 ```
 
-**Why:** Spark's default JSON mode expects one JSON object per line. Use `multiLine=True` only when each file contains a single multi-line JSON document.
+<!-- > **Why:** Spark's default JSON mode expects one JSON object per line. Use `multiLine=True` only when each file contains a single multi-line JSON document. -->
 
 ### Question 6: How do you read a multi-line JSON document?
 
@@ -182,7 +160,7 @@ multiline_json_df = (
 )
 ```
 
-**Why:** The `multiLine` option changes how Spark identifies a JSON record. Confirm the file's JSON shape and schema before loading production data.
+<!-- > **Why:** The `multiLine` option changes how Spark identifies a JSON record. Confirm the file's JSON shape and schema before loading production data. -->
 
 ### Question 7: How do you read Parquet data?
 
@@ -192,7 +170,7 @@ multiline_json_df = (
 employees_parquet_df = spark.read.parquet("/data/employee/parquet/")
 ```
 
-**Why:** Parquet stores schema and columnar data, so an explicit schema usually is not needed. Use column projection and filters to take advantage of column pruning and predicate pushdown.
+<!-- > **Why:** Parquet stores schema and columnar data, so an explicit schema usually is not needed. Use column projection and filters to take advantage of column pruning and predicate pushdown. -->
 
 ### Question 8: How do you read a specific partition from a partitioned dataset?
 
@@ -204,7 +182,7 @@ december_sales_df = spark.read.parquet(
 )
 ```
 
-**Why:** Reading the partition path limits input to that directory. If reading the table root, filter on partition columns and let partition pruning exclude irrelevant directories.
+<!-- > **Why:** Reading the partition path limits input to that directory. If reading the table root, filter on partition columns and let partition pruning exclude irrelevant directories. -->
 
 ### Question 9: How do you provide a schema when reading CSV?
 
@@ -229,7 +207,7 @@ typed_csv_df = (
 )
 ```
 
-**Why:** A declared schema makes the expected structure visible and prevents inference from changing types across runs.
+<!-- > **Why:** A declared schema makes the expected structure visible and prevents inference from changing types across runs. -->
 
 ### Question 10: How do you capture malformed CSV records?
 
@@ -258,7 +236,7 @@ valid_rows_df = parsed_df.filter(F.col("_corrupt_record").isNull())
 bad_rows_df = parsed_df.filter(F.col("_corrupt_record").isNotNull())
 ```
 
-**Why:** The corrupt-record field must be part of the schema to retain malformed input. Store or report `bad_rows_df` separately instead of silently discarding it.
+<!-- > **Why:** The corrupt-record field must be part of the schema to retain malformed input. Store or report `bad_rows_df` separately instead of silently discarding it. -->
 
 ## 2. Writing data
 
@@ -275,7 +253,7 @@ bad_rows_df = parsed_df.filter(F.col("_corrupt_record").isNotNull())
 )
 ```
 
-**Why:** Spark writes a directory containing one or more part files and metadata; it does not normally create one named CSV file.
+<!-- > **Why:** Spark writes a directory containing one or more part files and metadata; it does not normally create one named CSV file. -->
 
 ### Question 12: How do you write Parquet data?
 
@@ -283,7 +261,7 @@ bad_rows_df = parsed_df.filter(F.col("_corrupt_record").isNotNull())
 employee_df.write.mode("overwrite").parquet("/output/employee_parquet/")
 ```
 
-**Why:** Parquet is a common analytical storage format with columnar encoding and schema information.
+<!-- > **Why:** Parquet is a common analytical storage format with columnar encoding and schema information. -->
 
 ### Question 13: How do you write JSON data?
 
@@ -291,7 +269,7 @@ employee_df.write.mode("overwrite").parquet("/output/employee_parquet/")
 employee_df.write.mode("overwrite").json("/output/employee_json/")
 ```
 
-**Why:** Spark writes newline-delimited JSON part files by default.
+<!-- > **Why:** Spark writes newline-delimited JSON part files by default. -->
 
 ### Question 14: How do you write ORC data?
 
@@ -299,7 +277,7 @@ employee_df.write.mode("overwrite").json("/output/employee_json/")
 employee_df.write.mode("overwrite").orc("/output/employee_orc/")
 ```
 
-**Why:** ORC is another columnar format commonly used in Hadoop-based data platforms.
+<!-- > **Why:** ORC is another columnar format commonly used in Hadoop-based data platforms. -->
 
 ### Question 15: What write modes are available?
 
@@ -314,7 +292,7 @@ employee_df.write.mode(write_mode).parquet(output_path)
 
 **Modes:** `append` adds data, `overwrite` replaces existing output, `ignore` skips the write when output exists, and `error`/`errorifexists` fails when output exists.
 
-**Why:** Choose the mode based on the job's idempotency and destination semantics. Do not run all modes sequentially against the same path.
+<!-- > **Why:** Choose the mode based on the job's idempotency and destination semantics. Do not run all modes sequentially against the same path. -->
 
 ### Question 16: How do you append a daily batch to an existing Parquet location?
 
@@ -322,7 +300,7 @@ employee_df.write.mode(write_mode).parquet(output_path)
 daily_batch_df.write.mode("append").parquet("/output/employee/")
 ```
 
-**Why:** Append adds new part files. Validate the incoming schema and ensure reruns will not create duplicate business records.
+<!-- > **Why:** Append adds new part files. Validate the incoming schema and ensure reruns will not create duplicate business records. -->
 
 ### Question 17: How do you write partitioned data?
 
@@ -337,7 +315,7 @@ daily_batch_df.write.mode("append").parquet("/output/employee/")
 )
 ```
 
-**Why:** Spark creates a directory for each partition value. Avoid high-cardinality partition columns that would create excessive small directories or files.
+<!-- > **Why:** Spark creates a directory for each partition value. Avoid high-cardinality partition columns that would create excessive small directories or files. -->
 
 ### Question 18: How do you partition output by year and month?
 
@@ -358,7 +336,7 @@ sales_with_partitions_df = (
 )
 ```
 
-**Why:** Partition columns should align with frequent filters and retention operations. The input `sales_df` is expected to contain a date or timestamp column named `sale_date`.
+<!-- > **Why:** Partition columns should align with frequent filters and retention operations. The input `sales_df` is expected to contain a date or timestamp column named `sale_date`. -->
 
 ### Question 19: How do you create one CSV part file?
 
@@ -373,7 +351,7 @@ sales_with_partitions_df = (
 )
 ```
 
-**Why:** `coalesce(1)` reduces output to one partition without a full shuffle when possible. This can bottleneck large datasets and still creates a directory with a generated part-file name.
+<!-- > **Why:** `coalesce(1)` reduces output to one partition without a full shuffle when possible. This can bottleneck large datasets and still creates a directory with a generated part-file name. -->
 
 ### Question 20: How do you control the number of output partitions?
 
@@ -389,7 +367,7 @@ sales_with_partitions_df = (
 )
 ```
 
-**Why:** `repartition` performs a shuffle and can increase or decrease partition count. Use `coalesce(n)` mainly to reduce partitions when avoiding a full shuffle is desirable.
+<!-- > **Why:** `repartition` performs a shuffle and can increase or decrease partition count. Use `coalesce(n)` mainly to reduce partitions when avoiding a full shuffle is desirable. -->
 
 ## 3. Files and schema handling
 
@@ -425,7 +403,7 @@ combined_df = csv_df.unionByName(
 )
 ```
 
-**Why:** `unionByName` aligns columns by name rather than position. Ensure corresponding columns have compatible types; `allowMissingColumns=True` fills absent columns with null.
+<!-- > **Why:** `unionByName` aligns columns by name rather than position. Ensure corresponding columns have compatible types; `allowMissingColumns=True` fills absent columns with null. -->
 
 ### Question 22: How do you read GZIP-compressed CSV files?
 
@@ -440,7 +418,7 @@ compressed_df = (
 )
 ```
 
-**Why:** Spark can read common compression formats based on the file extension. GZIP files are not splittable in the same way as many uncompressed inputs, which can limit parallelism for very large files.
+<!-- > **Why:** Spark can read common compression formats based on the file extension. GZIP files are not splittable in the same way as many uncompressed inputs, which can limit parallelism for very large files. -->
 
 ### Question 23: How do you read a text file as one row per line?
 
@@ -448,7 +426,7 @@ compressed_df = (
 text_df = spark.read.text("/data/logs/application.log")
 ```
 
-**Why:** The resulting DataFrame has a `value` string column containing each line.
+<!-- > **Why:** The resulting DataFrame has a `value` string column containing each line. -->
 
 ### Question 24: How do you add each row's source filename?
 
@@ -465,7 +443,7 @@ source_df = (
 )
 ```
 
-**Why:** `input_file_name()` adds the source path for each row. Verify the returned URI format for your storage connector.
+<!-- > **Why:** `input_file_name()` adds the source path for each row. Verify the returned URI format for your storage connector. -->
 
 ### Question 25: How do you merge Parquet schemas across files?
 
@@ -479,7 +457,7 @@ evolved_parquet_df = (
 )
 ```
 
-**Why:** Schema merging discovers compatible fields across files but can add read overhead. Prefer an explicit, governed schema when the data contract is known.
+<!-- > **Why:** Schema merging discovers compatible fields across files but can add read overhead. Prefer an explicit, governed schema when the data contract is known. -->
 
 ## 4. JDBC and Delta Lake
 
@@ -503,7 +481,7 @@ postgres_employee_df = spark.read.jdbc(
 )
 ```
 
-**Why:** JDBC reads can overload a database if run without limits. For large tables, consider predicate-based partitioning, fetch size, connection limits, and database workload.
+<!-- > **Why:** JDBC reads can overload a database if run without limits. For large tables, consider predicate-based partitioning, fetch size, connection limits, and database workload. -->
 
 ### Question 27: How do you write a DataFrame to PostgreSQL?
 
@@ -524,7 +502,7 @@ postgres_employee_df = spark.read.jdbc(
 )
 ```
 
-**Why:** Spark may open multiple JDBC connections depending on partition count. Size writes carefully and use secure secret management for credentials.
+<!-- > **Why:** Spark may open multiple JDBC connections depending on partition count. Size writes carefully and use secure secret management for credentials. -->
 
 ### Question 28: How do you read a Delta table?
 
@@ -538,7 +516,7 @@ delta_employee_df = (
 )
 ```
 
-**Why:** Delta reads use the transaction log to resolve a consistent table snapshot.
+<!-- > **Why:** Delta reads use the transaction log to resolve a consistent table snapshot. -->
 
 ### Question 29: How do you write a DataFrame to Delta format?
 
@@ -551,7 +529,7 @@ delta_employee_df = (
 )
 ```
 
-**Why:** Overwrite replaces table data at the target. For an existing managed Delta table, consider `saveAsTable` and explicit overwrite/schema-evolution policy.
+<!-- > **Why:** Overwrite replaces table data at the target. For an existing managed Delta table, consider `saveAsTable` and explicit overwrite/schema-evolution policy. -->
 
 ### Question 30: How do you upsert a batch into a Delta table with `MERGE`?
 
@@ -611,7 +589,7 @@ target_table = DeltaTable.forPath(
 )
 ```
 
-**Why:** The window selects a deterministic latest source row per key before merging. The null-safe comparison `<=>` avoids unnecessary updates when both values are null.
+<!-- > **Why:** The window selects a deterministic latest source row per key before merging. The null-safe comparison `<=>` avoids unnecessary updates when both values are null. -->
 
 ## Quick reference
 
