@@ -1,6 +1,6 @@
-# 🐍 Python Interview Questions & Answers
+# Python Interview Questions & Answers
 
-<!-- ## Section 1: Python Fundamentals -->
+## 1. Python Fundamentals
 
 ### Q1. What is Python?
 
@@ -109,8 +109,10 @@ Key Points:
 
 Example:
 
-```
-name = "Ashish"age = 30salary = 45000
+```python
+name = "Ashish"
+age = 30
+salary = 45000
 ```
 
 **Interview Tip:** Explain that Python variables are references to objects rather than fixed memory containers with declared data types.
@@ -134,8 +136,15 @@ Key Points:
 
 Example:
 
-```
-x = 100print(type(x))x = "Ashish"print(type(x))x = 10.5print(type(x))
+```python
+x = 100
+print(type(x))
+
+x = "Ashish"
+print(type(x))
+
+x = 10.5
+print(type(x))
 ```
 
 **Interview Tip:** Explain dynamic typing using an example where the same variable refers to an integer, string, and float at different times.
@@ -178,8 +187,13 @@ Key Points:
 
 Example:
 
-```
-age = 30salary = 45000.50name = "Ashish"is_active = Trueskills = ["Python", "SQL"]employee = {"name": "Ashish"}
+```python
+age = 30
+salary = 45000.50
+name = "Ashish"
+is_active = True
+skills = ["Python", "SQL"]
+employee = {"name": "Ashish"}
 ```
 
 **Interview Tip:** Be prepared to explain the characteristics and practical use cases of List, Tuple, Set, and Dictionary.
@@ -206,8 +220,13 @@ Key Points:
 
 Example:
 
-```
-age = "30"age_int = int(age)salary = 45000salary_float = float(salary)number = 100number_str = str(number)
+```python
+age = "30"
+age_int = int(age)
+salary = 45000
+salary_float = float(salary)
+number = 100
+number_str = str(number)
 ```
 
 **Interview Tip:** Understand the difference between implicit type conversion and explicit type casting.
@@ -232,8 +251,13 @@ Key Points:
 
 Example:
 
-```
-age = 25if age >= 18:    print("Eligible")else:    print("Not Eligible")
+```python
+age = 25
+
+if age >= 18:
+    print("Eligible")
+else:
+    print("Not eligible")
 ```
 
 **Interview Tip:** Explain that indentation is part of Python syntax, not just a formatting convention.
@@ -260,13 +284,17 @@ Key Points:
 
 Example:
 
-```
-# Python 2print "Hello Ashish"# Python 3print("Hello Ashish")
+```python
+# Python 2 syntax (historical; not valid Python 3):
+# print "Hello Ashish"
+
+# Python 3:
+print("Hello Ashish")
 ```
 
 **Interview Tip:** Focus on Python 3 because it is the standard for modern applications, Data Engineering, and automation.
 
-<!-- ## Section 2: Python Data Types and Data Structures -->
+## 2. Data Types and Data Structures
 
 ---
 
@@ -298,8 +326,14 @@ Immutable Objects:
 
 Example:
 
-```
-# Mutable objectnumbers = [10, 20, 30]numbers[0] = 100# Immutable objectname = "Ashish"# This will raise TypeError:# name[0] = "R"
+```python
+# A list is mutable.
+numbers = [10, 20, 30]
+numbers[0] = 100
+
+# A string is immutable; item assignment would raise TypeError.
+name = "Ashish"
+# name[0] = "R"
 ```
 
 **Interview Tip:** Understand how mutability affects object references, function arguments, and memory management.
@@ -326,8 +360,10 @@ Key Points:
 
 Example:
 
-```
-employees = ["Ashish", "Rahul", "Amit"]employees.append("Sagar")print(employees)
+```python
+employees = ["Ashish", "Rahul", "Amit"]
+employees.append("Sagar")
+print(employees)
 ```
 
 **Interview Tip:** Explain that lists are useful when you need an ordered collection that can be modified.
@@ -353,8 +389,9 @@ Key Points:
 
 Example:
 
-```
-employee = ("Ashish", 30, "Data Engineer")print(employee[0])
+```python
+employee = ("Ashish", 30, "Data Engineer")
+print(employee[0])
 ```
 
 **Interview Tip:** Explain why tuples are useful for storing fixed collections of values that should not be modified.
@@ -383,8 +420,13 @@ Key Points:
 
 Example:
 
-```
-employee = {    "name": "Ashish",    "age": 30,    "designation": "Data Engineer"}print(employee["name"])
+```python
+employee = {
+    "name": "Ashish",
+    "age": 30,
+    "designation": "Data Engineer",
+}
+print(employee["name"])
 ```
 
 **Interview Tip:** Explain how dictionaries provide efficient key-based lookup and are useful for representing structured records.
@@ -412,8 +454,9 @@ Key Points:
 
 Example:
 
-```
-numbers = {10, 20, 30, 10}print(numbers)
+```python
+numbers = {10, 20, 30, 10}
+print(numbers)
 ```
 
 **Interview Tip:** Explain how sets can be used to remove duplicate records from a collection.
@@ -446,8 +489,12 @@ Tuple:
 
 Example:
 
-```
-# Listnumbers = [10, 20, 30]numbers[0] = 100# Tuplevalues = (10, 20, 30)# values[0] = 100  # TypeError
+```python
+numbers = [10, 20, 30]
+numbers[0] = 100
+
+values = (10, 20, 30)
+# values[0] = 100  # TypeError: tuples do not support item assignment
 ```
 
 **Interview Tip:** Mention that a tuple can contain mutable objects, so immutability applies to the tuple's element references, not necessarily the internal state of nested objects.
@@ -482,8 +529,12 @@ Set:
 
 Example:
 
-```
-# Listnumbers = [10, 20, 30, 10]# Setunique_numbers = {10, 20, 30, 10}print(numbers)print(unique_numbers)
+```python
+numbers = [10, 20, 30, 10]
+unique_numbers = set(numbers)
+
+print(numbers)
+print(unique_numbers)  # Set display order is not guaranteed.
 ```
 
 **Interview Tip:** Explain that sets are particularly useful for uniqueness checks and removing duplicate values.
@@ -506,8 +557,14 @@ Key Points:
 
 Example:
 
-```
-numbers = [10, 20, 30, 40]# Remove by valuenumbers.remove(20)# Remove by indexnumbers.pop(1)# Delete by indexdel numbers[0]print(numbers)
+```python
+numbers = [10, 20, 30, 40]
+
+numbers.remove(20)  # Remove the first matching value.
+numbers.pop(1)      # Remove and return the item at index 1.
+del numbers[0]      # Delete the item at index 0.
+
+print(numbers)
 ```
 
 **Interview Tip:** Clearly distinguish deletion by value, deletion by index, and deletion of a variable reference.
@@ -533,8 +590,13 @@ Key Points:
 
 Example:
 
-```
-numbers = [10, 20, 30, 40, 50, 60]print(numbers[1:4])print(numbers[:3])print(numbers[::2])print(numbers[::-1])
+```python
+numbers = [10, 20, 30, 40, 50, 60]
+
+print(numbers[1:4])
+print(numbers[:3])
+print(numbers[::2])
+print(numbers[::-1])
 ```
 
 **Interview Tip:** Practice positive indexing, negative indexing, reversing lists, and extracting elements using slicing.
@@ -558,19 +620,21 @@ Key Points:
 
 Syntax:
 
-```
+```python
 {key_expression: value_expression for item in iterable}
 ```
 
 Example:
 
-```
-numbers = [1, 2, 3, 4, 5]squares = {    num: num  2    for num in numbers}print(squares)
+```python
+numbers = [1, 2, 3, 4, 5]
+squares = {num: num**2 for num in numbers}
+print(squares)
 ```
 
 **Interview Tip:** Explain how dictionary comprehension can simplify data transformation and mapping operations.
 
-<!-- ## Section 3: Python Functions -->
+## 3. Functions
 
 ---
 
@@ -595,8 +659,13 @@ Key Points:
 
 Example:
 
-```
-def add_numbers(a, b):    return a + bresult = add_numbers(10, 20)print(result)
+```python
+def add_numbers(a, b):
+    return a + b
+
+
+result = add_numbers(10, 20)
+print(result)
 ```
 
 **Interview Tip:** Explain the purpose of functions and the difference between parameters and arguments.
@@ -628,8 +697,16 @@ User-defined Functions:
 
 Example:
 
-```
-# Built-in functionnumbers = [10, 20, 30]print(len(numbers))# User-defined functiondef multiply(a, b):    return a * bprint(multiply(10, 5))
+```python
+numbers = [10, 20, 30]
+print(len(numbers))  # Built-in function.
+
+
+def multiply(a, b):
+    return a * b
+
+
+print(multiply(10, 5))
 ```
 
 **Interview Tip:** Explain that built-in functions provide common functionality, while user-defined functions implement business-specific logic.
@@ -660,8 +737,13 @@ Keyword Arguments:
 
 Example:
 
-```
-def employee(name, age):    print(name, age)# Positional argumentsemployee("Ashish", 30)# Keyword argumentsemployee(age=30, name="Ashish")
+```python
+def employee(name, age):
+    print(name, age)
+
+
+employee("Ashish", 30)  # Positional arguments.
+employee(age=30, name="Ashish")  # Keyword arguments.
 ```
 
 **Interview Tip:** Understand how positional and keyword arguments can be combined while following Python's argument-ordering rules.
@@ -686,13 +768,18 @@ Key Points:
 
 Example:
 
-```
-def greet(name, message="Welcome"):    print(message, name)greet("Ashish")greet("Ashish", "Hello")
+```python
+def greet(name, message="Welcome"):
+    print(message, name)
+
+
+greet("Ashish")
+greet("Ashish", "Hello")
 ```
 
 **Interview Tip:** Be prepared to explain why mutable default arguments such as lists and dictionaries can cause unexpected behavior.
 
-\*\*Q25. What are \*args and kwargs in Python?
+### Q25. What are `*args` and `**kwargs` in Python?
 
 **Answer:**
 
@@ -705,13 +792,22 @@ Key Points:
 - `*args` handles variable positional arguments.
 - `kwargs` handles variable keyword arguments.
 - `args` and `kwargs` are conventional names.
-- The `*` and `` symbols provide the special behavior.
+- The `*` and `**` prefixes provide the special behavior.
 - Both can be used in the same function.
 
 Example:
 
-```
-def display(*args):    print(args)def employee(kwargs):    print(kwargs)display(10, 20, 30)employee(name="Ashish", age=30)
+```python
+def display(*args):
+    print(args)
+
+
+def employee(**kwargs):
+    print(kwargs)
+
+
+display(10, 20, 30)
+employee(name="Ashish", age=30)
 ```
 
 **Interview Tip:** Explain the difference between tuple-based positional argument collection and dictionary-based keyword argument collection.
@@ -739,14 +835,15 @@ Key Points:
 
 Syntax:
 
-```
+```python
 lambda arguments: expression
 ```
 
 Example:
 
-```
-square = lambda x: x * xprint(square(5))
+```python
+square = lambda x: x * x
+print(square(5))
 ```
 
 **Interview Tip:** Explain that lambda functions are suitable for simple expressions, while regular functions are preferable for complex logic.
@@ -771,8 +868,16 @@ Key Points:
 
 Example:
 
-```
-def factorial(n):    if n == 0:        return 1    return n * factorial(n - 1)print(factorial(5))
+```python
+def factorial(n):
+    if n < 0:
+        raise ValueError("factorial is undefined for negative integers")
+    if n in (0, 1):
+        return 1
+    return n * factorial(n - 1)
+
+
+print(factorial(5))
 ```
 
 **Interview Tip:** Always explain the base condition and recursive condition when discussing recursion.
@@ -805,8 +910,18 @@ print():
 
 Example:
 
-```
-def add(a, b):    return a + bdef display(a, b):    print(a + b)result = add(10, 20)print(result)display(10, 20)
+```python
+def add(a, b):
+    return a + b
+
+
+def display(a, b):
+    print(a + b)
+
+
+result = add(10, 20)
+print(result)
+display(10, 20)
 ```
 
 **Interview Tip:** Explain that `return` is used to produce reusable function output, while `print()` is mainly used to display information.
@@ -834,8 +949,15 @@ Key Points:
 
 Example:
 
-```
-def generate_numbers():    yield 10    yield 20    yield 30for num in generate_numbers():    print(num)
+```python
+def generate_numbers():
+    yield 10
+    yield 20
+    yield 30
+
+
+for num in generate_numbers():
+    print(num)
 ```
 
 **Interview Tip:** Explain how generators are useful when reading large files or processing data records one at a time.
@@ -868,13 +990,24 @@ yield:
 
 Example:
 
-```
-def normal_function():    return 10def generator_function():    yield 10    yield 20print(normal_function())for value in generator_function():    print(value)
+```python
+def normal_function():
+    return 10
+
+
+def generator_function():
+    yield 10
+    yield 20
+
+
+print(normal_function())
+for value in generator_function():
+    print(value)
 ```
 
 **Interview Tip:** Explain that `yield` is useful for lazy evaluation and memory-efficient processing of large datasets.
 
-<!-- ## Section 4: Object-Oriented Programming (OOP) -->
+## 4. Object-Oriented Programming
 
 ---
 
@@ -922,8 +1055,10 @@ Key Points:
 
 Example:
 
-```
-class Employee:    def display(self):        print("Employee Details")
+```python
+class Employee:
+    def display(self):
+        print("Employee details")
 ```
 
 **Interview Tip:** Explain that a class defines the structure and behavior of objects.
@@ -950,15 +1085,23 @@ Key Points:
 
 Example:
 
-```
-class Employee:    def display(self):        print("Employee Details")emp1 = Employee()emp2 = Employee()emp1.display()emp2.display()
+```python
+class Employee:
+    def display(self):
+        print("Employee details")
+
+
+emp1 = Employee()
+emp2 = Employee()
+emp1.display()
+emp2.display()
 ```
 
 **Interview Tip:** Explain the relationship between a class as a blueprint and an object as an instance created from that blueprint.
 
 ---
 
-### Q34. What is the&#x20;`__init__()`&#x20;Method in Python?
+### Q34. What is the `__init__()` method in Python?
 
 **Answer:**
 
@@ -978,8 +1121,16 @@ Key Points:
 
 Example:
 
-```
-class Employee:    def __init__(self, name, age):        self.name = name        self.age = ageemp = Employee("Ashish", 30)print(emp.name)print(emp.age)
+```python
+class Employee:
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
+
+
+emp = Employee("Ashish", 30)
+print(emp.name)
+print(emp.age)
 ```
 
 **Interview Tip:** Remember the distinction between `__new__()` for object creation and `__init__()` for object initialization.
@@ -1006,8 +1157,17 @@ Key Points:
 
 Example:
 
-```
-class Employee:    def __init__(self, name):        self.name = name    def display(self):        print(self.name)emp = Employee("Ashish")emp.display()
+```python
+class Employee:
+    def __init__(self, name):
+        self.name = name
+
+    def display(self):
+        print(self.name)
+
+
+emp = Employee("Ashish")
+emp.display()
 ```
 
 **Interview Tip:** Explain that `self` allows each object to maintain and access its own instance-specific data.
@@ -1034,8 +1194,18 @@ Key Points:
 
 Example:
 
-```
-class Parent:    def display(self):        print("Parent Class")class Child(Parent):    passobj = Child()obj.display()
+```python
+class Parent:
+    def display(self):
+        print("Parent class")
+
+
+class Child(Parent):
+    pass
+
+
+obj = Child()
+obj.display()
 ```
 
 **Interview Tip:** Explain how inheritance reduces code duplication and how method overriding works.
@@ -1060,8 +1230,19 @@ Key Points:
 
 Example:
 
-```
-# Single Inheritanceclass Parent:    def display(self):        print("Parent Class")class Child(Parent):    passobj = Child()obj.display()
+```python
+# Single inheritance.
+class Parent:
+    def display(self):
+        print("Parent class")
+
+
+class Child(Parent):
+    pass
+
+
+obj = Child()
+obj.display()
 ```
 
 **Interview Tip:** Be prepared to draw simple class structures for all five types of inheritance and explain Python's Method Resolution Order (MRO).
@@ -1088,8 +1269,19 @@ Key Points:
 
 Example:
 
-```
-class Dog:    def sound(self):        print("Bark")class Cat:    def sound(self):        print("Meow")for animal in [Dog(), Cat()]:    animal.sound()
+```python
+class Dog:
+    def sound(self):
+        print("Bark")
+
+
+class Cat:
+    def sound(self):
+        print("Meow")
+
+
+for animal in (Dog(), Cat()):
+    animal.sound()
 ```
 
 **Interview Tip:** Explain polymorphism using method overriding and duck typing examples.
@@ -1116,8 +1308,17 @@ Key Points:
 
 Example:
 
-```
-class Employee:    def __init__(self, salary):        self.__salary = salary    def get_salary(self):        return self.__salaryemp = Employee(50000)print(emp.get_salary())
+```python
+class Employee:
+    def __init__(self, salary):
+        self.__salary = salary
+
+    def get_salary(self):
+        return self.__salary
+
+
+emp = Employee(50_000)
+print(emp.get_salary())
 ```
 
 **Interview Tip:** Explain the difference between public, protected-by-convention, and name-mangled attributes in Python.
@@ -1144,13 +1345,28 @@ Key Points:
 
 Example:
 
-```
-from abc import ABC, abstractmethodclass Employee(ABC):    @abstractmethod    def calculate_salary(self):        passclass Developer(Employee):    def calculate_salary(self):        return 50000emp = Developer()print(emp.calculate_salary())
+```python
+from abc import ABC, abstractmethod
+
+
+class Employee(ABC):
+    @abstractmethod
+    def calculate_salary(self):
+        raise NotImplementedError
+
+
+class Developer(Employee):
+    def calculate_salary(self):
+        return 50_000
+
+
+emp = Developer()
+print(emp.calculate_salary())
 ```
 
 **Interview Tip:** Explain abstraction using real-world examples such as payment systems, where users interact with a payment interface without knowing its internal processing logic.
 
-<!-- ## Section 5: Advanced Python Concepts -->
+## 5. Advanced Python Concepts
 
 ---
 
@@ -1172,15 +1388,22 @@ Key Points:
 
 Example:
 
-```
-try:    result = 10 / 0except ZeroDivisionError:    print("Cannot divide by zero")else:    print(result)finally:    print("Execution completed")
+```python
+try:
+    result = 10 / 0
+except ZeroDivisionError:
+    print("Cannot divide by zero")
+else:
+    print(result)
+finally:
+    print("Execution completed")
 ```
 
 **Interview Tip:** Explain the purpose of each exception-handling block and why specific exceptions should be handled instead of catching every exception indiscriminately.
 
 ---
 
-### Q42. What is the Difference Between&#x20;`is`&#x20;and&#x20;`==`&#x20;in Python?
+### Q42. What is the difference between `is` and `==` in Python?
 
 **Answer:**
 
@@ -1198,8 +1421,12 @@ Key Points:
 
 Example:
 
-```
-a = [10, 20, 30]b = [10, 20, 30]print(a == b)  # Trueprint(a is b)  # False
+```python
+a = [10, 20, 30]
+b = [10, 20, 30]
+
+print(a == b)  # True: values are equal.
+print(a is b)  # False: they are different objects.
 ```
 
 **Interview Tip:** Explain the difference between object identity and value equality. Avoid relying on Python's implementation-specific object caching behavior.
@@ -1236,8 +1463,16 @@ Deep Copy:
 
 Example:
 
-```
-import copyoriginal = [[10, 20], [30, 40]]shallow = copy.copy(original)deep = copy.deepcopy(original)original[0][0] = 100print(shallow)print(deep)
+```python
+import copy
+
+original = [[10, 20], [30, 40]]
+shallow = copy.copy(original)
+deep = copy.deepcopy(original)
+
+original[0][0] = 100
+print(shallow)  # [[100, 20], [30, 40]]
+print(deep)     # [[10, 20], [30, 40]]
 ```
 
 **Interview Tip:** Understand nested objects carefully because shallow copying does not create independent copies of nested mutable objects.
@@ -1263,8 +1498,13 @@ Key Points:
 
 Example:
 
-```
-numbers = [10, 20, 30]iterator = iter(numbers)print(next(iterator))print(next(iterator))print(next(iterator))
+```python
+numbers = [10, 20, 30]
+iterator = iter(numbers)
+
+print(next(iterator))
+print(next(iterator))
+print(next(iterator))
 ```
 
 **Interview Tip:** Explain how `iter()` creates an iterator and how `next()` retrieves the next available element.
@@ -1299,8 +1539,12 @@ Iterator:
 
 Example:
 
-```
-numbers = [10, 20, 30]# Iterableiterator = iter(numbers)# Iteratorprint(next(iterator))print(next(iterator))
+```python
+numbers = [10, 20, 30]  # Iterable.
+iterator = iter(numbers)  # Iterator.
+
+print(next(iterator))
+print(next(iterator))
 ```
 
 **Interview Tip:** Remember this important distinction: a list is an iterable, while the object returned by `iter(list)` is an iterator.
@@ -1325,8 +1569,27 @@ Key Points:
 
 Example:
 
-```
-def my_decorator(func):    def wrapper():        print("Before function")        func()        print("After function")    return wrapper@my_decoratordef greet():    print("Hello Ashish")greet()
+```python
+from functools import wraps
+
+
+def my_decorator(func):
+    @wraps(func)
+    def wrapper(*args, **kwargs):
+        print("Before function")
+        result = func(*args, **kwargs)
+        print("After function")
+        return result
+
+    return wrapper
+
+
+@my_decorator
+def greet():
+    print("Hello Ashish")
+
+
+greet()
 ```
 
 **Interview Tip:** Understand how decorators use higher-order functions and closures to extend existing function behavior.
@@ -1405,8 +1668,22 @@ Multiprocessing:
 
 Example:
 
-```
-# Multithreadingimport threading# Multiprocessingimport multiprocessing
+```python
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
+
+
+def square(number):
+    return number * number
+
+
+if __name__ == "__main__":
+    values = [1, 2, 3]
+
+    with ThreadPoolExecutor() as thread_pool:
+        print(list(thread_pool.map(square, values)))
+
+    with ProcessPoolExecutor() as process_pool:
+        print(list(process_pool.map(square, values)))
 ```
 
 **Interview Tip:** Explain why multithreading is commonly used for network requests and file operations, while multiprocessing is useful for CPU-intensive calculations.
@@ -1441,34 +1718,18 @@ Package:
 
 Example:
 
-```
-# Importing a built-in moduleimport mathprint(math.sqrt(25))# Importing a specific functionfrom math import factorialprint(factorial(5))
+```python
+import math
+from math import factorial
+
+print(math.sqrt(25))
+print(factorial(5))
 ```
 
 **Interview Tip:** Explain how modules and packages help organize large applications and avoid unnecessary code duplication.
 
-# End of Part 1 – Python Theoretical Interview Questions
+## About the author
 
-[amir15bfk (Mohamed Amir Benbachir) · GitHub](https://images.openai.com/static-rsc-4/urfnHK6zfHhc4B3R1e0oqA7y8Vz4MVLbH4OkbEzp4ebiLf4GTPEzcrMq0g_u9dOKD9WtiCsX1xicbi1zCOCmsU7j0U2CpN8O76md71nd7cu1RcWbDdn6SDRiXMKinT5IfvrkoqB5kmNDq66qlVhyACf4H_8owV3q1znxDE3C7JE?purpose=inline)
-
-Decode.DataEngineer
-
-The Data Engineer | By Ashish Zope
-
-Follow for more interview preparation content.
-
-[@decode.dataengineer](https://www.instagram.com/decode.dataengineer/?utm_source=chatgpt.com)
-
-[LinkedIn – Ashish Zope](https://www.linkedin.com/in/ashish-zope-627628169/?utm_source=chatgpt.com)
-
-Learn • Practice • Grow • Become a Data Engineer
-
-Suggested next PDF series:
-
-1. Python Top 50 Coding Interview Questions.
-2. Python Advanced Interview Questions.
-3. Python for Data Engineering – Top 50 Questions.
-4. Python Pandas Interview Questions.
-5. Python Scenario-Based Interview Questions.
-
-*This completes all 50 theoretical questions in your requested Question → Answer → Key Points → Interview Tip format.*
+**Ashish Zope** · The Data Engineer  
+Instagram: [@decode.dataengineer](https://www.instagram.com/decode.dataengineer/)  
+LinkedIn: [Ashish Zope](https://www.linkedin.com/in/ashish-zope-627628169/)
