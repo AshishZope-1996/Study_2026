@@ -159,6 +159,9 @@ sales_df = spark.createDataFrame(
 
 ## Section 1: Window functions
 
+
+----
+
 ### Question 1: Find the second-highest distinct salary in each department.
 
 **Problem:** Return employees earning the second distinct salary level in their department. Tied employees at that level should all be included.
@@ -183,6 +186,9 @@ result.show()
 **Explanation:** `dense_rank` assigns one rank per distinct salary, with no gaps. Filtering rank 2 keeps every employee tied at the second salary level.
 
 **Interview tip:** Clarify whether “second-highest” means the second distinct value or the second employee row. Use `row_number` for row positions.
+
+
+----
 
 ### Question 2: Return the three highest-paid employees in each department.
 
@@ -212,6 +218,9 @@ result.show()
 
 **Interview tip:** Use `rank` or `dense_rank` instead if ties must be included even when the result contains more than three rows.
 
+
+----
+
 ### Question 3: Find every highest-paid employee in each department.
 
 **Problem:** Return all employees tied for their department's maximum salary.
@@ -236,6 +245,9 @@ result.show()
 **Explanation:** Equal salaries are peers and both receive rank 1. The filter keeps every top-salary peer.
 
 **Interview tip:** `rank` is not necessary to compute the maximum, but it naturally supports returning tied employee rows.
+
+
+----
 
 ### Question 4: Find employees earning more than their department average.
 
@@ -262,6 +274,9 @@ result.show()
 
 **Interview tip:** Window functions preserve row grain; `groupBy` would collapse employee details unless you join the aggregate back.
 
+
+----
+
 ### Question 5: Find the lowest-paid employee or employees in each department.
 
 **Problem:** Return all employees tied for the minimum non-null salary.
@@ -286,6 +301,9 @@ result.show()
 **Explanation:** Ascending order puts the minimum salary first within each department. `dense_rank` keeps ties.
 
 **Interview tip:** Explicitly decide how null salaries should be treated. Filtering nulls here means “lowest known salary.”
+
+
+----
 
 ### Question 6: Calculate a running salary total by department.
 
@@ -314,6 +332,9 @@ result.show()
 **Explanation:** The explicit `rowsBetween` frame starts at the first row in the partition and ends at the current row.
 
 **Interview tip:** Always specify a stable ordering and a frame for running totals. Without an ordering, the cumulative sequence is undefined.
+
+
+----
 
 ### Question 7: Compare each employee's salary with the previous employee's salary in their department.
 
@@ -349,6 +370,9 @@ result.show()
 
 **Interview tip:** State the ordering rule. “Previous employee” is otherwise ambiguous and could mean hire date, salary rank, or event time.
 
+
+----
+
 ### Question 8: Return the two highest distinct salary levels in each department.
 
 **Problem:** Include all employees tied at either of the top two distinct salary levels.
@@ -374,6 +398,9 @@ result.show()
 
 **Interview tip:** `row_number() <= 2` would return at most two employees, which is a different requirement.
 
+
+----
+
 ### Question 9: Identify salaries shared by multiple employees in the same department.
 
 **Problem:** Return every employee whose department-and-salary combination occurs more than once.
@@ -398,6 +425,9 @@ result.show()
 **Explanation:** The window counts rows sharing both department and salary while retaining employee-level detail.
 
 **Interview tip:** “Duplicate salary” and “duplicate employee record” are different conditions. Confirm the business key before deduplicating.
+
+
+----
 
 ### Question 10: Calculate each employee's percentage of department payroll.
 
@@ -428,6 +458,9 @@ result.show()
 **Interview tip:** Decide whether null salaries should be excluded, treated as zero, or reported separately.
 
 ## Section 2: Data quality and duplicate handling
+
+
+----
 
 ### Question 11: Deduplicate employees and keep the latest complete record.
 
@@ -474,6 +507,9 @@ latest_df.show(truncate=False)
 
 **Interview tip:** `dropDuplicates(["emp_id"])` does not define which duplicate survives. Use a window when “latest” or another survivor rule matters.
 
+
+----
+
 ### Question 12: Find duplicate employee IDs and their occurrence counts.
 
 **Problem:** Return IDs that appear more than once in an input DataFrame.
@@ -507,6 +543,9 @@ duplicate_ids_df.show()
 
 **Interview tip:** Group by the actual business key. Grouping by every column only finds fully identical rows.
 
+
+----
+
 ### Question 13: Replace null values in selected columns.
 
 **Problem:** Fill missing names and departments with explicit labels and missing salary with zero, without changing unrelated columns.
@@ -537,6 +576,9 @@ filled_df.orderBy("emp_id").show()
 **Explanation:** `fillna` applies type-compatible replacement values only to the named columns.
 
 **Interview tip:** A missing salary is not always equivalent to zero. Choose defaults from the meaning of the field, not convenience.
+
+
+----
 
 ### Question 14: Remove rows that are entirely null.
 
@@ -569,6 +611,9 @@ nonempty_rows_df.show()
 **Explanation:** `how="all"` drops a row only when every column is null. `how="any"` would drop any row containing at least one null.
 
 **Interview tip:** If only certain columns determine whether a row is empty, pass them via `subset=[...]`.
+
+
+----
 
 ### Question 15: Cast string columns safely and separate invalid values.
 
@@ -610,6 +655,9 @@ typed_salary_df.show()
 
 ## Section 3: Joins
 
+
+----
+
 ### Question 16: Find employees whose department ID has no matching department.
 
 **Problem:** Return employees with a non-null department ID absent from the department lookup.
@@ -631,6 +679,9 @@ unmatched_employees_df.show()
 
 **Interview tip:** Null keys do not equal other null keys in a normal join. Decide separately whether null department IDs should count as invalid.
 
+
+----
+
 ### Question 17: Find departments that have no employees.
 
 **Problem:** Return every department lookup row with no matching employee.
@@ -650,6 +701,9 @@ departments_without_employees_df.show()
 **Explanation:** Reversing the left and right sides of the anti join finds unmatched department rows.
 
 **Interview tip:** Anti joins are often clearer than a left join followed by a null filter when the requirement is simply “no match.”
+
+
+----
 
 ### Question 18: Join employees to their department names.
 
@@ -679,6 +733,9 @@ employee_department_names_df.show()
 **Explanation:** The inner join retains matching key pairs. Explicit aliases and projection avoid ambiguous duplicate key columns.
 
 **Interview tip:** Select the columns needed after a join; carrying duplicate or unused columns increases ambiguity and data movement.
+
+
+----
 
 ### Question 19: Perform a full outer join and label unmatched rows.
 
@@ -713,6 +770,9 @@ full_join_df.show()
 **Explanation:** A full outer join preserves non-matching rows from both inputs. `coalesce` emits the available department key.
 
 **Interview tip:** Check for null join keys and duplicate lookup keys; duplicate keys can multiply output rows.
+
+
+----
 
 ### Question 20: Join DataFrames when the key column names differ.
 
@@ -755,6 +815,9 @@ joined_by_different_names_df.show()
 
 ## Section 4: Aggregation and reshaping
 
+
+----
+
 ### Question 21: Calculate total payroll by department.
 
 **Problem:** Sum non-null salaries for each department.
@@ -775,6 +838,9 @@ payroll_df.show()
 **Explanation:** `groupBy` establishes one output row per department; `sum` computes payroll for that group.
 
 **Interview tip:** Spark aggregate functions ignore null salary values. Decide whether all-null groups should produce null or be converted to zero.
+
+
+----
 
 ### Question 22: Find departments with more than two employees.
 
@@ -797,6 +863,9 @@ department_counts_df.show()
 **Explanation:** The aggregate creates a count per department, then the DataFrame filter keeps only qualifying groups.
 
 **Interview tip:** `count("emp_id")` ignores null IDs; `count("*")` counts rows. Pick based on the data-quality rule.
+
+
+----
 
 ### Question 23: Calculate minimum, maximum, average, and employee count by department.
 
@@ -824,6 +893,9 @@ salary_summary_df.show()
 
 **Interview tip:** Be precise whether employee count means all employees or employees with a non-null salary.
 
+
+----
+
 ### Question 24: Pivot product sales into month columns.
 
 **Problem:** Convert the `month` values to columns and sum sales by product. The expected months are explicitly supplied.
@@ -846,6 +918,9 @@ monthly_sales_pivot_df.show()
 **Explanation:** `pivot` creates one output column per supplied month and aggregates the values. Explicit pivot values prevent Spark from first scanning the data to discover distinct values.
 
 **Interview tip:** Pivoting can create a very wide schema. Keep the set of pivot values controlled and consider whether a long-format result is more appropriate.
+
+
+----
 
 ### Question 25: Find customers whose total order amount exceeds 300.
 
@@ -872,6 +947,9 @@ customer_spend_df.show()
 **Interview tip:** In a larger dataset, consider filtering and projecting early, but inspect the physical plan rather than assuming a source-level operation always reduces work.
 
 ## Section 5: Advanced scenarios
+
+
+----
 
 ### Question 26: Find the second-most-recent transaction for each customer.
 
@@ -919,6 +997,9 @@ second_latest_transaction_df.show(truncate=False)
 
 **Interview tip:** If the requirement is the second distinct timestamp, use `dense_rank` and clarify how multiple transactions at that timestamp should be returned.
 
+
+----
+
 ### Question 27: Find customers who have never placed an order.
 
 **Problem:** Return customer details for customers absent from the orders table.
@@ -938,6 +1019,9 @@ customers_without_orders_df.show()
 **Explanation:** The left-anti join returns customers for whom no order key exists. `distinct` reduces the right side to the relevant membership keys.
 
 **Interview tip:** `distinct` is not always required for anti-join correctness, but can reduce duplicate data on the right when the source has many orders per customer.
+
+
+----
 
 ### Question 28: Explode an array of skills into one row per skill.
 
@@ -967,6 +1051,9 @@ employee_skills_df.show()
 **Explanation:** `explode` emits one output row per array element. Empty or null arrays emit no rows.
 
 **Interview tip:** Use `explode_outer` if the original row must remain when its array is null or empty.
+
+
+----
 
 ### Question 29: Find source records that are missing from or differ from the target.
 
@@ -1028,6 +1115,9 @@ comparison_df.show()
 **Explanation:** A full outer join surfaces missing keys from either side. `eqNullSafe` compares values while treating two nulls as equal.
 
 **Interview tip:** Validate uniqueness of the comparison key first. Duplicate keys on both sides create a many-to-many result.
+
+
+----
 
 ### Question 30: Upsert a deduplicated batch into a Delta Lake employee table.
 
