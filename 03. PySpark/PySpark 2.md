@@ -1,26 +1,15 @@
-
 <h1 align="center">PySpark Scenario-Based Interview Questions</h1>
 <h3 align="center">Set 2 (20 Questions)</h3>
 
 ### Q1. Create a DataFrame from a List of Tuples
 
-You receive employee records from an API in the form of a Python list of tuples. Each record contains `employee_id`, `employee_name`, `department`, and `salary`. How would you create a PySpark DataFrame with a predefined schema?
+You receive employee records from an API as a list of tuples. Each record contains `employee_id`, `employee_name`, `department`, and `salary`. How would you create a DataFrame with a predefined schema?
 
-**Solution:** Use `createDataFrame()` with a list of tuples and an explicitly defined schema.
+**Solution:**
 
 ```python
-from pyspark.sql import SparkSession
 from pyspark.sql.types import (
-    IntegerType,
-    StringType,
-    StructField,
-    StructType
-)
-
-spark = (
-    SparkSession.builder
-    .appName("EmployeeApplication")
-    .getOrCreate()
+    IntegerType, StringType, StructField, StructType
 )
 
 data = [
@@ -30,10 +19,10 @@ data = [
 ]
 
 schema = StructType([
-    StructField("employee_id", IntegerType(), True),
-    StructField("employee_name", StringType(), True),
-    StructField("department", StringType(), True),
-    StructField("salary", IntegerType(), True)
+    StructField("employee_id", IntegerType()),
+    StructField("employee_name", StringType()),
+    StructField("department", StringType()),
+    StructField("salary", IntegerType())
 ])
 
 df = spark.createDataFrame(data, schema)
@@ -44,9 +33,9 @@ df.show()
 
 ### Q2. Create a DataFrame Using a List of Dictionaries
 
-You receive JSON-like employee records in Python as a list of dictionaries. How would you convert this data into a PySpark DataFrame?
+You receive employee records as a list of dictionaries. How would you convert them into a DataFrame?
 
-**Solution:** Use `createDataFrame()` directly with a list of dictionaries.
+**Solution:**
 
 ```python
 data = [
@@ -63,18 +52,15 @@ df.show()
 
 ### Q3. Create a DataFrame with a Custom Schema
 
-You receive employee data where salary must be `DoubleType`, joining_date must be `DateType`, and employee_id must be `IntegerType`. How would you create a DataFrame with the required data types?
+You need `employee_id` as `IntegerType`, `salary` as `DoubleType`, and `joining_date` as `DateType`. How would you create the DataFrame?
 
-**Solution:** Use `StructType` and `StructField` to define the schema explicitly.
+**Solution:**
 
 ```python
 from pyspark.sql import functions as F
 from pyspark.sql.types import (
-    DoubleType,
-    IntegerType,
-    StringType,
-    StructField,
-    StructType
+    DoubleType, IntegerType, StringType,
+    StructField, StructType
 )
 
 data = [
@@ -83,10 +69,10 @@ data = [
 ]
 
 schema = StructType([
-    StructField("employee_id", IntegerType(), True),
-    StructField("employee_name", StringType(), True),
-    StructField("salary", DoubleType(), True),
-    StructField("joining_date", StringType(), True)
+    StructField("employee_id", IntegerType()),
+    StructField("employee_name", StringType()),
+    StructField("salary", DoubleType()),
+    StructField("joining_date", StringType())
 ])
 
 df = spark.createDataFrame(data, schema)
@@ -99,128 +85,116 @@ df.printSchema()
 
 ---
 
-### Q4. Perform Inner Join Between Two DataFrames
+### Q4. Perform an Inner Join
 
-You have two DataFrames: `employee_df` containing employee details and `department_df` containing department details. Both contain `department_id`. How would you retrieve employee names along with their department names, including only matching records?
+Retrieve employee names with matching department names.
 
-**Solution:** Use an `inner` join on `department_id`.
+**Solution:**
 
 ```python
 df_result = employee_df.join(
     department_df,
-    on="department_id",
-    how="inner"
+    "department_id",
+    "inner"
 )
-
 df_result.show()
 ```
 
 ---
 
-### Q5. Perform Left Join Between Two DataFrames
+### Q5. Perform a Left Join
 
-You have employee and department DataFrames. Some employees are not assigned to any department. How would you retrieve all employees along with their department details, even when department information is missing?
+Retrieve all employees, including employees without department details.
 
-**Solution:** Use a `left` join to retain all records from the employee DataFrame.
+**Solution:**
 
 ```python
 df_result = employee_df.join(
     department_df,
-    on="department_id",
-    how="left"
+    "department_id",
+    "left"
 )
-
 df_result.show()
 ```
 
 ---
 
-### Q6. Perform Full Outer Join Between Two DataFrames
+### Q6. Perform a Full Outer Join
 
-You have two DataFrames containing customer information from different systems. Some customers exist only in the first system, while others exist only in the second system. How would you retrieve all customer records from both DataFrames?
+Retrieve customer records that exist in either system.
 
-**Solution:** Use a `full_outer` join to retrieve matching and non-matching records from both DataFrames.
+**Solution:**
 
 ```python
 df_result = customer_df1.join(
     customer_df2,
-    on="customer_id",
-    how="full_outer"
+    "customer_id",
+    "full_outer"
 )
-
 df_result.show()
 ```
 
 ---
 
-### Q7. Find Records Using Left Semi Join
+### Q7. Find Records Using a Left Semi Join
 
-You have an employee DataFrame and a department DataFrame. You need to retrieve only employees whose `department_id` exists in the department DataFrame, without selecting any department columns. How would you achieve this?
+Retrieve employees whose `department_id` exists in the department table.
 
-**Solution:** Use `left_semi` join to retrieve matching records only from the left DataFrame.
+**Solution:**
 
 ```python
 df_result = employee_df.join(
     department_df,
-    on="department_id",
-    how="left_semi"
+    "department_id",
+    "left_semi"
 )
-
 df_result.show()
 ```
 
 ---
 
-### Q8. Find Records Using Left Anti Join
+### Q8. Find Records Using a Left Anti Join
 
-You have an employee DataFrame and a department DataFrame. You need to identify employees whose `department_id` does not exist in the department DataFrame. How would you retrieve these records?
+Retrieve employees whose `department_id` does not exist in the department table.
 
-**Solution:** Use `left_anti` join to retrieve non-matching records from the left DataFrame.
+**Solution:**
 
 ```python
 df_result = employee_df.join(
     department_df,
-    on="department_id",
-    how="left_anti"
+    "department_id",
+    "left_anti"
 )
-
 df_result.show()
 ```
 
 ---
 
-### Q9. Join Two DataFrames Using Multiple Conditions
+### Q9. Join Using Multiple Conditions
 
-You have two employee DataFrames containing `employee_id` and `department_id`. You need to join them only when both employee ID and department ID match. How would you perform this join?
+Join employees only when both `employee_id` and `department_id` match.
 
-**Solution:** Use multiple join conditions with the `&` operator.
+**Solution:**
 
 ```python
 from pyspark.sql import functions as F
 
-df_result = (
-    transaction_df
-    .alias("e")
-    .join(
-        department_employee_df.alias("d"),
-        (
-            (F.col("e.employee_id") == F.col("d.employee_id"))
-            & (F.col("e.department_id") == F.col("d.department_id"))
-        ),
-        "inner"
-    )
+df_result = employee_df.alias("e").join(
+    department_employee_df.alias("d"),
+    (F.col("e.employee_id") == F.col("d.employee_id"))
+    & (F.col("e.department_id") == F.col("d.department_id")),
+    "inner"
 )
-
 df_result.show()
 ```
 
 ---
 
-### Q10. Perform Self Join on an Employee DataFrame
+### Q10. Perform a Self Join
 
-You have an employee DataFrame containing `employee_id`, `employee_name`, and `manager_id`. You need to retrieve each employee's name along with their manager's name. How would you perform a self join?
+Retrieve each employee's name and manager name.
 
-**Solution:** Use aliases to join the same DataFrame with itself.
+**Solution:**
 
 ```python
 from pyspark.sql import functions as F
@@ -228,19 +202,15 @@ from pyspark.sql import functions as F
 emp = employee_df.alias("emp")
 mgr = employee_df.alias("mgr")
 
-df_result = (
-    emp.join(
-        mgr,
-        F.col("emp.manager_id") == F.col("mgr.employee_id"),
-        "left"
-    )
-    .select(
-        F.col("emp.employee_id"),
-        F.col("emp.employee_name"),
-        F.col("mgr.employee_name").alias("manager_name")
-    )
+df_result = emp.join(
+    mgr,
+    F.col("emp.manager_id") == F.col("mgr.employee_id"),
+    "left"
+).select(
+    "emp.employee_id",
+    "emp.employee_name",
+    F.col("mgr.employee_name").alias("manager_name")
 )
-
 df_result.show()
 ```
 
@@ -248,9 +218,7 @@ df_result.show()
 
 ### Q11. Calculate Department-Wise Total Salary
 
-You have an employee DataFrame containing `employee_id`, `department_id`, and `salary`. How would you calculate the total salary paid by each department?
-
-**Solution:** Use `groupBy()` and `sum()` to calculate department-wise total salary.
+**Solution:**
 
 ```python
 from pyspark.sql import functions as F
@@ -258,17 +226,16 @@ from pyspark.sql import functions as F
 df_result = employee_df.groupBy("department_id").agg(
     F.sum("salary").alias("total_salary")
 )
-
 df_result.show()
 ```
 
 ---
 
-### Q12. Calculate Multiple Aggregations at Once
+### Q12. Calculate Multiple Department Aggregations
 
-You have an employee DataFrame containing `employee_id`, `department_id`, and `salary`. How would you calculate the total salary, average salary, maximum salary, minimum salary, and employee count for each department?
+Calculate total, average, maximum, minimum salary and employee count.
 
-**Solution:** Use `groupBy()` with multiple aggregation functions inside `agg()`.
+**Solution:**
 
 ```python
 from pyspark.sql import functions as F
@@ -280,29 +247,23 @@ df_result = employee_df.groupBy("department_id").agg(
     F.min("salary").alias("minimum_salary"),
     F.count("employee_id").alias("employee_count")
 )
-
 df_result.show()
 ```
 
 ---
 
-### Q13. Filter Aggregated Records Using HAVING Condition
+### Q13. Filter Aggregated Records
 
-You have an employee DataFrame containing `department_id` and `salary`. You need to identify departments where the average salary is greater than 50,000. How would you implement this requirement?
+Find departments where the average salary is greater than 50,000.
 
-**Solution:** Use `groupBy()`, `avg()`, and `filter()` to apply the condition after aggregation.
+**Solution:**
 
 ```python
 from pyspark.sql import functions as F
 
-df_result = (
-    employee_df
-    .groupBy("department_id")
-    .agg(
-        F.avg("salary").alias("average_salary")
-    )
-    .filter(F.col("average_salary") > 50000)
-)
+df_result = employee_df.groupBy("department_id").agg(
+    F.avg("salary").alias("average_salary")
+).filter(F.col("average_salary") > 50000)
 
 df_result.show()
 ```
@@ -311,9 +272,7 @@ df_result.show()
 
 ### Q14. Count Employees Department-Wise
 
-You have an employee DataFrame containing `employee_id`, `employee_name`, and `department_id`. How would you calculate the number of employees working in each department?
-
-**Solution:** Use `groupBy()` and `count()` to calculate department-wise employee counts.
+**Solution:**
 
 ```python
 from pyspark.sql import functions as F
@@ -321,17 +280,26 @@ from pyspark.sql import functions as F
 df_result = employee_df.groupBy("department_id").agg(
     F.count("employee_id").alias("employee_count")
 )
-
 df_result.show()
 ```
 
 ---
 
-### Q15. Sort Records in Ascending and Descending Order
+### Q15. Sort Records
 
-You have an employee DataFrame containing `employee_id`, `employee_name`, and `salary`. How would you sort employees by salary in descending order and employee name in ascending order?
+Sort by salary descending, then employee name ascending.
 
-**Solution:** Use `orderBy()` with multiple columns and specify the sorting direction.
+**Solution:**
+
+```python
+df_result = employee_df.orderBy(
+    "salary",
+    "employee_name"
+)
+df_result.show()
+```
+
+This sorts salary ascending. For descending salary:
 
 ```python
 from pyspark.sql import functions as F
@@ -340,7 +308,6 @@ df_result = employee_df.orderBy(
     F.col("salary").desc(),
     F.col("employee_name").asc()
 )
-
 df_result.show()
 ```
 
@@ -348,55 +315,42 @@ df_result.show()
 
 ### Q16. Find the Highest Salary in Each Department
 
-You have an employee DataFrame containing `employee_id`, `employee_name`, `department_id`, and `salary`. How would you retrieve the employee earning the highest salary in each department?
-
-**Solution:** Use `row_number()` with a partitioned window to identify the highest-paid employee in each department. Add `employee_id` as a tie-breaker for deterministic results.
+**Solution:**
 
 ```python
 from pyspark.sql import functions as F
 from pyspark.sql.window import Window
 
-window_spec = (
-    Window
-    .partitionBy("department_id")
-    .orderBy(
-        F.col("salary").desc(),
-        F.col("employee_id").asc()
-    )
+window_spec = Window.partitionBy("department_id").orderBy(
+    F.col("salary").desc()
 )
 
-df_result = (
-    employee_df
-    .withColumn(
-        "rn",
-        F.row_number().over(window_spec)
-    )
-    .filter(F.col("rn") == 1)
-    .drop("rn")
-)
+df_result = employee_df.withColumn(
+    "rank",
+    F.row_number().over(window_spec)
+).filter(
+    F.col("rank") == 1
+).drop("rank")
 
 df_result.show()
 ```
 
 ---
 
-### Q17. Calculate Department-Wise Average Salary Without Grouping Rows
+### Q17. Calculate Department-Wise Average Without Grouping
 
-You have an employee DataFrame containing `employee_id`, `department_id`, and `salary`. You need to calculate the average salary for each department while retaining all individual employee records. How would you achieve this?
-
-**Solution:** Use `avg()` with a window function instead of `groupBy()`.
+**Solution:**
 
 ```python
 from pyspark.sql import functions as F
 from pyspark.sql.window import Window
 
-window_spec = Window.partitionBy("department_id")
-
 df_result = employee_df.withColumn(
     "department_avg_salary",
-    F.avg("salary").over(window_spec)
+    F.avg("salary").over(
+        Window.partitionBy("department_id")
+    )
 )
-
 df_result.show()
 ```
 
@@ -404,32 +358,23 @@ df_result.show()
 
 ### Q18. Calculate Previous and Next Transaction Amount
 
-You have a transaction DataFrame containing `customer_id`, `transaction_date`, and `amount`. How would you retrieve the previous and next transaction amount for each customer?
-
-**Solution:** Use `lag()` and `lead()` window functions to access previous and next transaction values.
+**Solution:**
 
 ```python
 from pyspark.sql import functions as F
 from pyspark.sql.window import Window
 
-window_spec = (
-    Window
-    .partitionBy("customer_id")
-    .orderBy("transaction_date")
+window_spec = Window.partitionBy("customer_id").orderBy(
+    "transaction_date"
 )
 
-df_result = (
-    employee_df
-    .withColumn(
-        "previous_amount",
-        F.lag("amount", 1).over(window_spec)
-    )
-    .withColumn(
-        "next_amount",
-        F.lead("amount", 1).over(window_spec)
-    )
+df_result = transaction_df.withColumn(
+    "previous_amount",
+    F.lag("amount").over(window_spec)
+).withColumn(
+    "next_amount",
+    F.lead("amount").over(window_spec)
 )
-
 df_result.show()
 ```
 
@@ -437,9 +382,7 @@ df_result.show()
 
 ### Q19. Combine Multiple DataFrames Using Union
 
-You receive employee records from three different regional systems: `india_df`, `usa_df`, and `uk_df`. All three DataFrames have the same columns, but their column order may differ. How would you combine all records into a single DataFrame correctly?
-
-**Solution:** Use `unionByName()` to combine DataFrames based on column names rather than column positions.
+**Solution:**
 
 ```python
 df_result = (
@@ -447,7 +390,6 @@ df_result = (
     .unionByName(usa_df)
     .unionByName(uk_df)
 )
-
 df_result.show()
 ```
 
@@ -455,16 +397,13 @@ df_result.show()
 
 ### Q20. Combine DataFrames with Different Schemas
 
-You receive employee data from two source systems. The first DataFrame contains `employee_id`, `employee_name`, and `salary`, while the second contains `employee_id`, `employee_name`, `salary`, and `department`. How would you combine both DataFrames while handling missing columns?
-
-**Solution:** Use `unionByName()` with `allowMissingColumns=True` to automatically fill missing columns with NULL values.
+**Solution:**
 
 ```python
 df_result = df1.unionByName(
     df2,
     allowMissingColumns=True
 )
-
 df_result.show()
 ```
 
