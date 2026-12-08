@@ -1,159 +1,463 @@
-# PySpark DataFrame Syntaxes – Beginner Guide
+<!-- # PySpark DataFrame Syntaxes - Beginner Guide -->
 
-## 1. SparkSession Creation
+<h1 align="center">PySpark DataFrame Syntaxes</h1>
+<h3 align="center">Beginner Guide</h3>
 
+### 1. SparkSession Creation
+Create and configure a SparkSession to start working with PySpark.
+
+```Python
+spark = (
+    SparkSession.builder
+    .appName("AshishApplication")
+    .getOrCreate()
+)
 ```
-spark = SparkSession.builder \    .appName("AshishApplication") \    .getOrCreate()
-```
 
-## 2. Create DataFrame
+### 2. Create DataFrame
+Build a DataFrame from Python data and column names.
 
-```
-data = [    (1, "Ashish", "IT", 50000),    (2, "Rahul", "HR", 40000),    (3, "Priya", "IT", 60000),    (4, "Amit", "Finance", 45000),    (5, "Neha", "HR", 55000)]columns = ["id", "name", "department", "salary"]df = spark.createDataFrame(data, columns)
+```Python
+data = [
+    (1, "Ashish", "IT", 50000),
+    (2, "Rahul", "HR", 40000),
+    (3, "Priya", "IT", 60000),
+    (4, "Amit", "Finance", 45000),
+    (5, "Neha", "HR", 55000)
+]
+
+columns = ["id", "name", "department", "salary"]
+
 df = spark.createDataFrame(data, columns)
+df.show()
 ```
 
-## 3. Filter DataFrame
+### 3. Filter DataFrame
+Use conditions to select only the rows you need.
 
-```
-# Filter using conditiondf.filter(df.salary > 40000)# Using wheredf.where(df.department == "IT")# Multiple conditionsdf.filter((df.salary > 40000) & (df.department == "IT"))# OR conditiondf.filter((df.department == "IT") | (df.department == "HR"))
-```
+```Python
+# Filter using a condition
+df.filter(df.salary > 40000)
 
-## 4. GroupBy DataFrame
+# Using where
+df.where(df.department == "IT")
 
-```
-# Group by single columndf.groupBy("department").count()# Group by multiple columnsdf.groupBy("department", "name").count()# Group by with aggregationdf.groupBy("department").sum("salary")# Group by with multiple aggregationsdf.groupBy("department").agg(    sum("salary"),    avg("salary"),    count("id"))
-```
+# Multiple conditions
+df.filter(
+    (df.salary > 40000)
+    & (df.department == "IT")
+)
 
-## 5. Join DataFrame
-
-```
-# Inner Joindf1.join(df2, df1.id == df2.id, "inner")# Left Joindf1.join(df2, df1.id == df2.id, "left")# Right Joindf1.join(df2, df1.id == df2.id, "right")# Full Outer Joindf1.join(df2, df1.id == df2.id, "full")# Left Semi Joindf1.join(df2, df1.id == df2.id, "left_semi")# Left Anti Joindf1.join(df2, df1.id == df2.id, "left_anti")# Cross Joindf1.crossJoin(df2)
-```
-
-## 6. Select Columns from DataFrame
-
-```
-# Select single columndf.select("name")# Select multiple columnsdf.select("id", "name", "salary")# Select all columnsdf.select("")# Select using column expressionsdf.select(df.name, df.salary)
-```
-
-## 7. Sort DataFrame
-
-```
-# Ascending orderdf.sort("salary")# Descending orderdf.sort(df.salary.desc())# Order by ascendingdf.orderBy("salary")# Order by descendingdf.orderBy(df.salary.desc())# Sort by multiple columnsdf.orderBy("department", "salary")# Multiple sorting directionsdf.orderBy(df.department.asc(), df.salary.desc())
+# OR condition
+df.filter(
+    (df.department == "IT")
+    | (df.department == "HR")
+)
 ```
 
-## 8. Aggregate Functions
+### 4. GroupBy DataFrame
+Group records by one or more columns and apply aggregate functions.
 
-```
-# Sumdf.agg(sum("salary"))# Averagedf.agg(avg("salary"))# Minimumdf.agg(min("salary"))# Maximumdf.agg(max("salary"))# Countdf.agg(count("id"))# Multiple aggregationsdf.agg(    sum("salary"),    avg("salary"),    min("salary"),    max("salary"),    count("id"))
-```
+```Python
+# Group by one column
+df.groupBy("department").count()
 
-## 9. Add Columns to DataFrame
+# Group by multiple columns
+df.groupBy("department", "name").count()
 
-```
-# Add new columndf.withColumn("bonus", lit(5000))# Add column using existing columndf.withColumn("new_salary", df.salary + 5000)# Add column with conditiondf.withColumn(    "salary_status",    when(df.salary > 50000, "High").otherwise("Low"))# Add constant valuedf.withColumn("country", lit("India"))
-```
+# Group by with aggregation
+df.groupBy("department").sum("salary")
 
-## 10. Drop Columns from DataFrame
-
-```
-# Drop single columndf.drop("salary")# Drop multiple columnsdf.drop("salary", "department")
-```
-
-## 11. Show DataFrame
-
-```
-# Show first 20 recordsdf.show()# Show first 5 recordsdf.show(5)# Show all columns without truncationdf.show(truncate=False)# Show records verticallydf.show(vertical=True)
+# Group by with multiple aggregations
+df.groupBy("department").agg(
+    F.sum("salary"),
+    F.avg("salary"),
+    F.count("id")
+)
 ```
 
-## 12. Union DataFrame
+### 5. Join DataFrames
+Combine two DataFrames using matching column values.
 
-```
-# Combine two DataFramesdf1.union(df2)# Union by column namesdf1.unionByName(df2)
-```
+```Python
+# Inner join
+df1.join(df2, df1.id == df2.id, "inner")
 
-## 13. UnionAll DataFrame
+# Left join
+df1.join(df2, df1.id == df2.id, "left")
 
-```
-# UnionAll keeps duplicate recordsdf1.unionAll(df2)
-```
+# Right join
+df1.join(df2, df1.id == df2.id, "right")
 
-Note: `union()` and `unionAll()` both keep duplicate records in PySpark.
+# Full outer join
+df1.join(df2, df1.id == df2.id, "full")
 
-## 14. Distinct DataFrame
+# Left semi join
+df1.join(df2, df1.id == df2.id, "left_semi")
 
-```
-# Get unique recordsdf.distinct()# Get unique values from one columndf.select("department").distinct()# Get unique values from multiple columnsdf.select("department", "salary").distinct()
-```
+# Left anti join
+df1.join(df2, df1.id == df2.id, "left_anti")
 
-## 15. Count Distinct Values in DataFrame
-
-```
-# Count distinct values in one columndf.select("department").distinct().count()# Count distinct values using countDistinctdf.agg(countDistinct("department"))# Count distinct combinations of columnsdf.select("department", "salary").distinct().count()
-```
-
-## 16. Drop Duplicates from DataFrame
-
-```
-# Remove duplicate rowsdf.dropDuplicates()# Remove duplicates based on one columndf.dropDuplicates(["department"])# Remove duplicates based on multiple columnsdf.dropDuplicates(["name", "department"])
+# Cross join
+df1.crossJoin(df2)
 ```
 
-## 17. Rename Columns in DataFrame
+### 6. Select Columns
+Choose specific columns or column expressions from a DataFrame.
 
-```
-# Rename single columndf.withColumnRenamed("name", "employee_name")# Rename multiple columnsdf.withColumnRenamed("name", "employee_name") \  .withColumnRenamed("salary", "employee_salary")
-```
+```Python
+# Select one column
+df.select("name")
 
-## 18. Fill Null Values in DataFrame
+# Select multiple columns
+df.select("id", "name", "salary")
 
-```
-# Fill all null valuesdf.fillna(0)# Fill null values in a specific columndf.fillna(0, subset=["salary"])# Fill null values with different valuesdf.fillna({    "name": "Unknown",    "department": "Not Assigned",    "salary": 0})
-```
+# Select all columns
+df.select("*")
 
-## 19. Replace Null Values in DataFrame
-
-```
-# Replace null values in a columndf.na.fill("Unknown", subset=["name"])# Replace null values in multiple columnsdf.na.fill(0, subset=["salary", "id"])# Replace null values using dictionarydf.na.fill({    "name": "Unknown",    "department": "Not Assigned"})
-```
-
-## 20. Drop Null Values from DataFrame
-
-```
-# Drop rows containing any null valuedf.dropna()# Drop rows where all values are nulldf.dropna(how="all")# Drop rows based on a specific columndf.dropna(subset=["salary"])# Drop rows with fewer than 2 non-null valuesdf.dropna(thresh=2)
+# Select using column expressions
+df.select(df.name, df.salary)
 ```
 
-## 21. Write DataFrame to File
+### 7. Sort DataFrame
+Sort records by one or more columns in ascending or descending order.
 
-```
-# Write as CSVdf.write.csv("output/employees")# Write as CSV with headerdf.write.option("header", True).csv("output/employees")# Write as Parquetdf.write.parquet("output/employees")# Write as JSONdf.write.json("output/employees")# Write as CSV in overwrite modedf.write.mode("overwrite").option("header", True).csv("output/employees")# Write in append modedf.write.mode("append").parquet("output/employees")
-```
+```Python
+# Ascending order
+df.sort("salary")
 
-## 22. Read DataFrame from File
+# Descending order
+df.sort(df.salary.desc())
 
-```
-# Read CSVdf = spark.read.csv("input/employees.csv")# Read CSV with headerdf = spark.read.option("header", True).csv("input/employees.csv")# Read CSV with automatic schema detectiondf = spark.read.option("header", True) \    .option("inferSchema", True) \    .csv("input/employees.csv")# Read Parquetdf = spark.read.parquet("input/employees.parquet")# Read JSONdf = spark.read.json("input/employees.json")
-```
+# Order by ascending
+df.orderBy("salary")
 
-## 23. Create Temporary View from DataFrame
+# Order by descending
+df.orderBy(df.salary.desc())
 
-```
-# Create temporary viewdf.createOrReplaceTempView("employees")# Query temporary viewspark.sql("SELECT  FROM employees")
-```
+# Sort by multiple columns
+df.orderBy("department", "salary")
 
-## 24. Create Global Temporary View from DataFrame
-
-```
-# Create global temporary viewdf.createOrReplaceGlobalTempView("employees")# Access global temporary viewspark.sql("SELECT  FROM global_temp.employees")
-```
-
-## 25. Create SQL Query from DataFrame
-
-```
-# Create temporary viewdf.createOrReplaceTempView("employees")# Select all recordsspark.sql("SELECT  FROM employees")# Select specific columnsspark.sql("SELECT name, salary FROM employees")# Filter recordsspark.sql("SELECT  FROM employees WHERE salary > 40000")# Group Byspark.sql("""    SELECT department, SUM(salary)    FROM employees    GROUP BY department""")# Order Byspark.sql("""    SELECT  FROM employees    ORDER BY salary DESC""")# Count recordsspark.sql("SELECT COUNT() FROM employees")# Join tablesspark.sql("""    SELECT     FROM employees e    INNER JOIN departments d    ON e.department = d.department""")
+# Multiple sorting directions
+df.orderBy(
+    df.department.asc(),
+    df.salary.desc()
+)
 ```
 
-## Important PySpark Syntax Summary
+### 8. Aggregate Functions
+Calculate summary values such as sum, average, minimum, maximum, and count.
+
+```Python
+# Sum
+df.agg(F.sum("salary"))
+
+# Average
+df.agg(F.avg("salary"))
+
+# Minimum
+df.agg(F.min("salary"))
+
+# Maximum
+df.agg(F.max("salary"))
+
+# Count
+df.agg(F.count("id"))
+
+# Multiple aggregations
+df.agg(
+    F.sum("salary"),
+    F.avg("salary"),
+    F.min("salary"),
+    F.max("salary"),
+    F.count("id")
+)
+```
+
+### 9. Add Columns
+Create or update a DataFrame column using values, expressions, or conditions.
+
+```Python
+# Add a new column
+df.withColumn("bonus", F.lit(5000))
+
+# Add a column using an existing column
+df.withColumn("new_salary", df.salary + 5000)
+
+# Add a column with a condition
+df.withColumn(
+    "salary_status",
+    F.when(df.salary > 50000, "High").otherwise("Low")
+)
+
+# Add a constant value
+df.withColumn("country", F.lit("India"))
+```
+
+### 10. Drop Columns
+Remove one or more columns from a DataFrame.
+
+```Python
+# Drop one column
+df.drop("salary")
+
+# Drop multiple columns
+df.drop("salary", "department")
+```
+
+### 11. Show DataFrame
+Display DataFrame records in a readable table format.
+
+```Python
+# Show the first 20 records
+df.show()
+
+# Show the first 5 records
+df.show(5)
+
+# Show all columns without truncation
+df.show(truncate=False)
+
+# Show records vertically
+df.show(vertical=True)
+```
+
+### 12. Union DataFrames
+Combine rows from DataFrames that have the same columns.
+
+```Python
+# Combine two DataFrames
+df1.union(df2)
+
+# Union by column names
+df1.unionByName(df2)
+```
+
+### 13. UnionAll DataFrame
+Combine rows while keeping duplicate records.
+
+```Python
+# UnionAll keeps duplicate records
+df1.unionAll(df2)
+```
+
+Note: In current PySpark, use `union()`; `unionAll()` is an alias for `union()`.
+
+### 14. Distinct DataFrame
+Remove duplicate rows or find unique column values.
+
+```Python
+# Get unique records
+df.distinct()
+
+# Get unique values from one column
+df.select("department").distinct()
+
+# Get unique values from multiple columns
+df.select("department", "salary").distinct()
+```
+
+### 15. Count Distinct Values
+Count unique values or unique combinations of columns.
+
+```Python
+# Count distinct values in one column
+df.select("department").distinct().count()
+
+# Count distinct values using countDistinct
+df.agg(F.countDistinct("department"))
+
+# Count distinct combinations
+df.select("department", "salary").distinct().count()
+```
+
+### 16. Drop Duplicates
+Remove duplicate records based on the entire row or selected columns.
+
+```Python
+# Remove duplicate rows
+df.dropDuplicates()
+
+# Remove duplicates based on one column
+df.dropDuplicates(["department"])
+
+# Remove duplicates based on multiple columns
+df.dropDuplicates(["name", "department"])
+```
+
+### 17. Rename Columns
+Change the name of one or more DataFrame columns.
+
+```Python
+# Rename one column
+df.withColumnRenamed("name", "employee_name")
+
+# Rename multiple columns
+df.withColumnRenamed("name", "employee_name") \
+    .withColumnRenamed("salary", "employee_salary")
+```
+
+### 18. Fill Null Values
+Replace null values with a constant or column-specific values.
+
+```Python
+# Fill all null values
+df.fillna(0)
+
+# Fill null values in a specific column
+df.fillna(0, subset=["salary"])
+
+# Fill null values with different values
+df.fillna({
+    "name": "Unknown",
+    "department": "Not Assigned",
+    "salary": 0
+})
+```
+
+### 19. Replace Null Values
+Use the null-handling API to fill missing values in selected columns.
+
+```Python
+# Replace null values in a column
+df.na.fill("Unknown", subset=["name"])
+
+# Replace null values in multiple columns
+df.na.fill(0, subset=["salary", "id"])
+
+# Replace null values using a dictionary
+df.na.fill({
+    "name": "Unknown",
+    "department": "Not Assigned"
+})
+```
+
+### 20. Drop Null Values
+Remove rows that contain null values in any or selected columns.
+
+```Python
+# Drop rows containing any null value
+df.dropna()
+
+# Drop rows where all values are null
+df.dropna(how="all")
+
+# Drop rows based on a specific column
+df.dropna(subset=["salary"])
+
+# Drop rows with fewer than 2 non-null values
+df.dropna(thresh=2)
+```
+
+### 21. Write DataFrame to File
+Save a DataFrame to CSV, Parquet, or JSON storage.
+
+```Python
+# Write as CSV
+df.write.csv("output/employees")
+
+# Write as CSV with a header
+df.write.option("header", True).csv("output/employees")
+
+# Write as Parquet
+df.write.parquet("output/employees")
+
+# Write as JSON
+df.write.json("output/employees")
+
+# Write as CSV in overwrite mode
+df.write.mode("overwrite") \
+    .option("header", True) \
+    .csv("output/employees")
+
+# Write in append mode
+df.write.mode("append").parquet("output/employees")
+```
+
+### 22. Read DataFrame from File
+Load data from CSV, Parquet, or JSON files into a DataFrame.
+
+```Python
+# Read CSV
+df = spark.read.csv("input/employees.csv")
+
+# Read CSV with a header
+df = spark.read.option("header", True).csv("input/employees.csv")
+
+# Read CSV with automatic schema detection
+df = spark.read.option("header", True) \
+    .option("inferSchema", True) \
+    .csv("input/employees.csv")
+
+# Read Parquet
+df = spark.read.parquet("input/employees.parquet")
+
+# Read JSON
+df = spark.read.json("input/employees.json")
+```
+
+### 23. Create Temporary View
+Register a DataFrame for SQL queries during the SparkSession.
+
+```Python
+# Create temporary view
+df.createOrReplaceTempView("employees")
+
+# Query the temporary view
+spark.sql("SELECT * FROM employees")
+```
+
+### 24. Create Global Temporary View
+Create a temporary view that can be shared across SparkSessions.
+
+```Python
+# Create global temporary view
+df.createOrReplaceGlobalTempView("employees")
+
+# Access the global temporary view
+spark.sql("SELECT * FROM global_temp.employees")
+```
+
+### 25. Create SQL Queries
+Run SQL statements after registering a DataFrame as a temporary view.
+
+```Python
+# Create a temporary view
+df.createOrReplaceTempView("employees")
+
+# Select all records
+spark.sql("SELECT * FROM employees")
+
+# Select specific columns
+spark.sql("SELECT name, salary FROM employees")
+
+# Filter records
+spark.sql("SELECT * FROM employees WHERE salary > 40000")
+
+# Group by department
+spark.sql("""
+    SELECT department, SUM(salary)
+    FROM employees
+    GROUP BY department
+""")
+
+# Order records
+spark.sql("SELECT * FROM employees ORDER BY salary DESC")
+
+# Count records
+spark.sql("SELECT COUNT(*) FROM employees")
+
+# Join tables
+spark.sql("""
+    SELECT *
+    FROM employees e
+    INNER JOIN departments d
+    ON e.department = d.department
+""")
+```
+
+### Important PySpark Syntax Summary
+Use this table as a quick reference for the main PySpark operations.
 
 | Operation        | Syntax                         |
 | ---------------- | ------------------------------ |
@@ -177,4 +481,4 @@ Note: `union()` and `unionAll()` both keep duplicate records in PySpark.
 | Temporary View   | `df.createOrReplaceTempView()` |
 | SQL Query        | `spark.sql()`                  |
 
-Beginner Tip: Practise these 25 operations using one employee DataFrame. Once you understand these syntaxes, you will be able to perform most basic DataFrame transformations used in PySpark ETL pipelines.
+**Beginner Tip:** Practise these 25 operations using one employee DataFrame. Once you understand these syntax patterns, you can perform most basic DataFrame transformations used in PySpark ETL pipelines.
