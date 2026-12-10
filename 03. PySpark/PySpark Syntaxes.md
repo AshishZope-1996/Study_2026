@@ -480,5 +480,3 @@ Use this table as a quick reference for the main PySpark operations.
 | Write File       | `df.write`                     |
 | Temporary View   | `df.createOrReplaceTempView()` |
 | SQL Query        | `spark.sql()`                  |
-
-**Beginner Tip:** Practise these 25 operations using one employee DataFrame. Once you understand these syntax patterns, you can perform most basic DataFrame transformations used in PySpark ETL pipelines.
