@@ -1,6 +1,6 @@
 
 <h1 align="center">PySpark fundamentals</h1>
-<h3 align="center">PySpark Learning + Revision Roadmap – Part 1</h3>
+<!-- <h3 align="center">PySpark Learning + Revision Roadmap – Part 1</h3> -->
 
 ## 1. What is PySpark?
 
@@ -32,9 +32,6 @@
 > - ☁️ Widely used with Databricks, AWS, and Azure.
 > - 💼 Important skill for Data Engineers.
 > 
-> Example:
-> 
-> Processing 1 TB of customer data is difficult with normal Python/Pandas, but PySpark can distribute the work across multiple machines.
 
 
 ----
