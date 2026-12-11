@@ -1,6 +1,6 @@
 
 <h1 align="center">PySpark fundamentals</h1>
-<!-- <h3 align="center">PySpark Learning + Revision Roadmap – Part 1</h3> -->
+<h3 align="center">PySpark Learning + Revision Roadmap – Part 2</h3>
 
 ## 1. What is PySpark?
 
@@ -690,59 +690,32 @@
 > ```
 > 
 > 👉 Main idea: PySpark helps build scalable ETL pipelines to extract, transform, and load large amounts of data.
-> 
-> # Part 1 – Revision Checklist
-> 
-> Use this checklist to track your learning progress.
-> 
-> Your learning progress
-> 
-> ### 0/20
-> 
-> Q1. What is PySpark?
-> 
+ 
+# Part 1 – Revision Checklist
+ 
+> Q1. What is PySpark?> 
 > Q2. Why is PySpark required?
-> 
 > Q3. How PySpark works internally
-> 
 > Q4. What is Apache Spark?
-> 
 > Q5. What is SparkSession?
-> 
 > Q6. What is DataFrame?
-> 
 > Q7. What is RDD?
-> 
 > Q8. RDD vs DataFrame
-> 
 > Q9. What is Partition?
-> 
 > Q10. Parallel Processing
-> 
 > Q11. Transformation
-> 
 > Q12. Action
-> 
 > Q13. Lazy Evaluation
-> 
 > Q14. DAG
-> 
 > Q15. Catalyst Optimizer
-> 
 > Q16. Shuffle
-> 
 > Q17. Cache
-> 
 > Q18. Persist
-> 
 > Q19. Schema
-> 
 > Q20. ETL in PySpark
-> 
-> Reset progress
-> 
-> Suggested learning approach:
-> 
+
+Suggested learning approach:
+ 
 > 1. Day 1 – Questions 1–5: PySpark fundamentals.
 > 2. Day 2 – Questions 6–10: Data structures and architecture.
 > 3. Day 3 – Questions 11–15: Execution and optimization.

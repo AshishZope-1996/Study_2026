@@ -1,7 +1,7 @@
 <h1 align="center">PySpark Fundamentals</h1>
-<h3 align="center">PySpark Learning + Revision Roadmap – Part 2</h3>
+<h3 align="center">PySpark Learning + Revision Roadmap Ã¢â‚¬â€œ Part 2</h3>
 
-## Q21. What is a Spark Job?
+## Q1. What is a Spark Job?
 
 > **Explanation**
 >
@@ -22,7 +22,7 @@
 
 ---
 
-## Q22. What is a Stage in Spark?
+## Q2. What is a Stage in Spark?
 
 > **Explanation**
 >
@@ -44,7 +44,7 @@
 
 ---
 
-## Q23. What is a Task in Spark?
+## Q3. What is a Task in Spark?
 
 > **Explanation**
 >
@@ -61,7 +61,7 @@
 
 ---
 
-## Q24. What is the difference between Job, Stage, and Task?
+## Q4. What is the difference between Job, Stage, and Task?
 
 > **Explanation**
 >
@@ -85,7 +85,7 @@
 
 ---
 
-## Q25. What is a Driver in Spark?
+## Q5. What is a Driver in Spark?
 
 > **Explanation**
 >
@@ -117,7 +117,7 @@
 
 ---
 
-## Q26. What is an Executor in Spark?
+## Q6. What is an Executor in Spark?
 
 > **Explanation**
 >
@@ -137,7 +137,7 @@
 
 ---
 
-## Q27. What is a Cluster Manager?
+## Q7. What is a Cluster Manager?
 
 > **Explanation**
 >
@@ -160,7 +160,7 @@
 
 ---
 
-## Q28. What are Narrow and Wide Transformations?
+## Q8. What are Narrow and Wide Transformations?
 
 > **Explanation**
 >
@@ -207,7 +207,7 @@
 
 ---
 
-## Q29. What is Repartition in PySpark?
+## Q9. What is Repartition in PySpark?
 
 > **Explanation**
 >
@@ -228,7 +228,7 @@
 
 ---
 
-## Q30. What is Coalesce in PySpark?
+## Q10. What is Coalesce in PySpark?
 
 > **Explanation**
 >
@@ -251,7 +251,7 @@
 
 ---
 
-## Q31. What is a Broadcast Join?
+## Q11. What is a Broadcast Join?
 
 > **Explanation**
 >
@@ -277,7 +277,7 @@
 
 ---
 
-## Q32. What are the different types of Joins in PySpark?
+## Q12. What are the different types of Joins in PySpark?
 
 > **Explanation**
 >
@@ -309,7 +309,7 @@
 
 ---
 
-## Q33. What is a Window Function in PySpark?
+## Q13. What is a Window Function in PySpark?
 
 > **Explanation**
 >
@@ -346,7 +346,7 @@
 
 ---
 
-## Q34. How do you remove duplicate records in PySpark?
+## Q14. How do you remove duplicate records in PySpark?
 
 > **Explanation**
 >
@@ -367,7 +367,7 @@
 
 ---
 
-## Q35. How do you handle NULL values in PySpark?
+## Q15. How do you handle NULL values in PySpark?
 
 > **Explanation**
 >
@@ -403,7 +403,7 @@
 
 ---
 
-## Q36. What is the difference between Built-in Functions and UDFs?
+## Q16. What is the difference between Built-in Functions and UDFs?
 
 > **Explanation**
 >
@@ -440,7 +440,7 @@
 
 ---
 
-## Q37. What is the Explode Function in PySpark?
+## Q17. What is the Explode Function in PySpark?
 
 > **Explanation**
 >
@@ -466,7 +466,7 @@
 
 ---
 
-## Q38. What is the Explain Plan in PySpark?
+## Q18. What is the Explain Plan in PySpark?
 
 > **Explanation**
 >
@@ -491,7 +491,7 @@
 
 ---
 
-## Q39. What are the common File Formats supported by PySpark?
+## Q19. What are the common File Formats supported by PySpark?
 
 > **Explanation**
 >
@@ -531,7 +531,7 @@
 
 ---
 
-## Q40. What are the different Write Modes in PySpark?
+## Q20. What are the different Write Modes in PySpark?
 
 > **Explanation**
 >
@@ -570,32 +570,32 @@
 
 # Part 2 - Quick Revision Checklist
 
-- [ ] Spark Job
-- [ ] Spark Stage
-- [ ] Spark Task
-- [ ] Job vs Stage vs Task
-- [ ] Driver
-- [ ] Executor
-- [ ] Cluster Manager
-- [ ] Narrow vs Wide Transformations
-- [ ] Repartition
-- [ ] Coalesce
-- [ ] Broadcast Join
-- [ ] Join Types
-- [ ] Window Functions
-- [ ] Remove Duplicates
-- [ ] NULL Handling
-- [ ] Built-in Functions vs UDF
-- [ ] Explode
-- [ ] Explain Plan
-- [ ] File Formats
-- [ ] Write Modes
+>  - Spark Job
+>  - Spark Stage
+>  - Spark Task
+>  - Job vs Stage vs Task
+>  - Driver
+>  - Executor
+>  - Cluster Manager
+>  - Narrow vs Wide Transformations
+>  - Repartition
+>  - Coalesce
+>  - Broadcast Join
+>  - Join Types
+>  - Window Functions
+>  - Remove Duplicates
+>  - NULL Handling
+>  - Built-in Functions vs UDF
+>  - Explode
+>  - Explain Plan
+>  - File Formats
+>  - Write Modes
 
 ---
-
+<!-- 
 > **Learning Tip**
 >
 > Do not just memorize these concepts. Practice each topic using a small employee dataset.
 > Try to understand what Spark does internally when you execute each operation.
 
-**Next:** Part 3 - Advanced PySpark, Performance Tuning, Optimization Techniques and Real-World ETL Scenarios.
+**Next:** Part 3 - Advanced PySpark, Performance Tuning, Optimization Techniques and Real-World ETL Scenarios. -->
