@@ -1,14 +1,13 @@
-# ** 🐍 Python Interview Questions and Answers – Part 1**
 
-## **Top 50 Python Theoretical Interview Questions**
 
-This document starts with **basic to intermediate theoretical Python interview questions**, focusing on concepts commonly asked in Data Engineer, Python Developer, and Data Analyst interviews.
 
-The answers are written in an interview-friendly format so you can understand, learn, and explain them confidently.
+<h1 align="center">🐍 Python Interview Questions and Answers</h1>
+<!-- <h3 align="center">Part 1</h3>
 
-## **Section 1: Python Fundamentals**
 
-**Q1. What is Python?**
+<!-- ## Section 1: Python Fundamentals -->
+
+### Q1. What is Python?
 
 **Answer:**
 
@@ -25,7 +24,10 @@ Python is widely used in:
 - Web Development
 - Automation and Scripting
 
-**Q2. What are the main features of Python?**
+
+----
+
+### Q2. What are the main features of Python?
 
 **Answer:**
 
@@ -42,7 +44,10 @@ The main features of Python are:
 9. Automatic memory management.
 10. Extensive community support.
 
-**Q3. Is Python a compiled or interpreted language?**
+
+----
+
+### Q3. Is Python a compiled or interpreted language?
 
 **Answer:**
 
@@ -56,7 +61,10 @@ The execution process is:
 2. Python compiles the source code into bytecode.
 3. The Python Virtual Machine executes the bytecode.
 
-**Q4. What is PEP 8 in Python?**
+
+----
+
+### Q4. What is PEP 8 in Python?
 
 **Answer:**
 
@@ -72,7 +80,10 @@ Some important PEP 8 guidelines are:
 - Use lowercase letters with underscores for function names.
 - Use uppercase letters for constants.
 
-**Q5. What is an interpreted language?**
+
+----
+
+### Q5. What is an interpreted language?
 
 **Answer:**
 
@@ -80,7 +91,10 @@ An interpreted language is a programming language in which instructions are exec
 
 Python uses an interpreter to execute compiled bytecode.
 
-**Q6. What is dynamically typed language in Python?**
+
+----
+
+### Q6. What is dynamically typed language in Python?
 
 **Answer:**
 
@@ -96,7 +110,10 @@ x = 100x = "Ashish"x = 10.5
 
 Here, the same variable can reference values of different data types.
 
-**Q7. What is the difference between Python and Java?**
+
+----
+
+### Q7. What is the difference between Python and Java?
 
 **Answer:**
 
@@ -106,7 +123,10 @@ Python is known for its simple syntax and rapid development, whereas Java is kno
 
 Python uses dynamic typing, while Java primarily uses static typing.
 
-**Q8. What are variables in Python?**
+
+----
+
+### Q8. What are variables in Python?
 
 **Answer:**
 
@@ -120,7 +140,10 @@ Example:
 name = "Ashish"age = 30salary = 45000
 ```
 
-**Q9. What are the different data types in Python?**
+
+----
+
+### Q9. What are the different data types in Python?
 
 **Answer:**
 
@@ -135,7 +158,10 @@ Python provides several built-in data types.
 7. Binary: `bytes`, `bytearray`, `memoryview`
 8. None: `NoneType`
 
-**Q10. What is the difference between mutable and immutable data types?**
+
+----
+
+### Q10. What is the difference between mutable and immutable data types?
 
 **Answer:**
 
@@ -152,9 +178,12 @@ Example:
 # Mutablenumbers = [10, 20, 30]numbers[0] = 100# Immutablename = "Ashish"# name[0] = "R"  # TypeError
 ```
 
-## **Section 2: Python Data Structures**
+## Section 2: Python Data Structures
 
-**Q11. What is a List in Python?**
+
+----
+
+### Q11. What is a List in Python?
 
 **Answer:**
 
@@ -166,7 +195,10 @@ Example:
 numbers = [10, 20, 30, 40]
 ```
 
-**Q12. What is a Tuple in Python?**
+
+----
+
+### Q12. What is a Tuple in Python?
 
 **Answer:**
 
@@ -178,7 +210,10 @@ Example:
 numbers = (10, 20, 30, 40)
 ```
 
-**Q13. What is a Dictionary in Python?**
+
+----
+
+### Q13. What is a Dictionary in Python?
 
 **Answer:**
 
@@ -192,7 +227,10 @@ Example:
 employee = {    "name": "Ashish",    "age": 30,    "salary": 45000}
 ```
 
-**Q14. What is a Set in Python?**
+
+----
+
+### Q14. What is a Set in Python?
 
 **Answer:**
 
@@ -204,7 +242,10 @@ Example:
 numbers = {10, 20, 30, 10}print(numbers)# {10, 20, 30}
 ```
 
-**Q15. What is the difference between List, Tuple, Set, and Dictionary?**
+
+----
+
+### Q15. What is the difference between List, Tuple, Set, and Dictionary?
 
 **Answer:**
 
@@ -213,7 +254,10 @@ numbers = {10, 20, 30, 10}print(numbers)# {10, 20, 30}
 - Set: Unordered, mutable, stores unique elements.
 - Dictionary: Stores unique keys with associated values and preserves insertion order.
 
-**Q16. What is indexing in Python?**
+
+----
+
+### Q16. What is indexing in Python?
 
 **Answer:**
 
@@ -227,7 +271,10 @@ Example:
 name = "Ashish"print(name[0])   # Aprint(name[-1])  # h
 ```
 
-**Q17. What is slicing in Python?**
+
+----
+
+### Q17. What is slicing in Python?
 
 **Answer:**
 
@@ -245,7 +292,10 @@ Example:
 numbers = [10, 20, 30, 40, 50]print(numbers[1:4])# [20, 30, 40]
 ```
 
-**Q18. What is the difference between append() and extend()?**
+
+----
+
+### Q18. What is the difference between append() and extend()?
 
 **Answer:**
 
@@ -258,7 +308,10 @@ Example:
 numbers = [10, 20]numbers.append([30, 40])# [10, 20, [30, 40]]numbers = [10, 20]numbers.extend([30, 40])# [10, 20, 30, 40]
 ```
 
-**Q19. What is the difference between remove(), pop(), and del?**
+
+----
+
+### Q19. What is the difference between remove(), pop(), and del?
 
 **Answer:**
 
@@ -266,7 +319,10 @@ numbers = [10, 20]numbers.append([30, 40])# [10, 20, [30, 40]]numbers = [10, 20]
 - `pop()` removes an element based on its index and returns it.
 - `del` deletes an element, slice, or entire variable.
 
-**Q20. What is a nested list in Python?**
+
+----
+
+### Q20. What is a nested list in Python?
 
 **Answer:**
 
@@ -278,9 +334,12 @@ Example:
 numbers = [    [10, 20],    [30, 40],    [50, 60]]print(numbers[0][1])# 20
 ```
 
-## **Section 3: Functions in Python**
+## Section 3: Functions in Python
 
-**Q21. What is a function in Python?**
+
+----
+
+### Q21. What is a function in Python?
 
 **Answer:**
 
@@ -294,7 +353,10 @@ Example:
 def greet():    print("Hello Ashish")greet()
 ```
 
-**Q22. What is the difference between built-in and user-defined functions?**
+
+----
+
+### Q22. What is the difference between built-in and user-defined functions?
 
 **Answer:**
 
@@ -307,7 +369,10 @@ Examples:
 # Built-inprint("Hello")len("Ashish")# User-defineddef add(a, b):    return a + b
 ```
 
-**Q23. What are function arguments in Python?**
+
+----
+
+### Q23. What are function arguments in Python?
 
 **Answer:**
 
@@ -318,24 +383,27 @@ Python supports different types of arguments:
 1. Positional arguments.
 2. Keyword arguments.
 3. Default arguments.
-4. Variable-length positional arguments (`*args`).
-5. Variable-length keyword arguments (`**kwargs`).
+4. Variable-length positional arguments (`args`).
+5. Variable-length keyword arguments (`kwargs`).
 
-\*\*Q24. What is the difference between \*args and **kwargs?**
+\\Q24. What is the difference between \args and kwargs?
 
 **Answer:**
 
-`*args` allows a function to accept a variable number of positional arguments.
+`args` allows a function to accept a variable number of positional arguments.
 
-`**kwargs` allows a function to accept a variable number of keyword arguments.
+`kwargs` allows a function to accept a variable number of keyword arguments.
 
 Example:
 
 ```
-def display(*args):    print(args)def employee(**kwargs):    print(kwargs)display(10, 20, 30)employee(name="Ashish", age=30)
+def display(args):    print(args)def employee(kwargs):    print(kwargs)display(10, 20, 30)employee(name="Ashish", age=30)
 ```
 
-**Q25. What is a Lambda function in Python?**
+
+----
+
+### Q25. What is a Lambda function in Python?
 
 **Answer:**
 
@@ -346,10 +414,13 @@ It can contain only one expression.
 Example:
 
 ```
-square = lambda x: x * xprint(square(5))# 25
+square = lambda x: x  xprint(square(5))# 25
 ```
 
-**Q26. What is recursion in Python?**
+
+----
+
+### Q26. What is recursion in Python?
 
 **Answer:**
 
@@ -357,14 +428,20 @@ Recursion is a programming technique in which a function calls itself to solve a
 
 A recursive function must have a base condition to stop the recursive calls.
 
-**Q27. What is the difference between return and print?**
+
+----
+
+### Q27. What is the difference between return and print?
 
 **Answer:**
 
 - `print()` displays output on the screen.
 - `return` sends a value back to the calling function and terminates its execution.
 
-**Q28. What is a generator in Python?**
+
+----
+
+### Q28. What is a generator in Python?
 
 **Answer:**
 
@@ -374,14 +451,20 @@ Generators are created using the `yield` keyword.
 
 They are useful when processing large datasets because they can improve memory efficiency.
 
-**Q29. What is the difference between yield and return?**
+
+----
+
+### Q29. What is the difference between yield and return?
 
 **Answer:**
 
 - `return` terminates the function and returns a value.
 - `yield` pauses the function and produces a value, allowing execution to resume later.
 
-**Q30. What is a decorator in Python?**
+
+----
+
+### Q30. What is a decorator in Python?
 
 **Answer:**
 
@@ -389,9 +472,12 @@ A decorator is a function that modifies or extends the behavior of another funct
 
 Decorators are commonly used for logging, authentication, timing, and access control.
 
-## **Section 4: Object-Oriented Programming (OOP)**
+## Section 4: Object-Oriented Programming (OOP)
 
-**Q31. What is Object-Oriented Programming in Python?**
+
+----
+
+### Q31. What is Object-Oriented Programming in Python?
 
 **Answer:**
 
@@ -408,7 +494,10 @@ Python supports OOP concepts such as:
 5. Encapsulation.
 6. Abstraction.
 
-**Q32. What is a Class in Python?**
+
+----
+
+### Q32. What is a Class in Python?
 
 **Answer:**
 
@@ -416,7 +505,10 @@ A class is a blueprint or template used to create objects.
 
 It defines attributes and methods that its objects can use.
 
-**Q33. What is an Object in Python?**
+
+----
+
+### Q33. What is an Object in Python?
 
 **Answer:**
 
@@ -424,7 +516,10 @@ An object is an instance of a class.
 
 It contains data (attributes) and behavior (methods) defined by its class.
 
-**Q34. What is the init() method?**
+
+----
+
+### Q34. What is the init() method?
 
 **Answer:**
 
@@ -432,7 +527,10 @@ The `__init__()` method is a special method that initializes an object's attribu
 
 It is commonly called a constructor in Python interview discussions.
 
-**Q35. What is self in Python?**
+
+----
+
+### Q35. What is self in Python?
 
 **Answer:**
 
@@ -440,7 +538,10 @@ It is commonly called a constructor in Python interview discussions.
 
 It is used to access instance variables and methods within the class.
 
-**Q36. What is inheritance in Python?**
+
+----
+
+### Q36. What is inheritance in Python?
 
 **Answer:**
 
@@ -448,7 +549,10 @@ Inheritance is an OOP concept in which one class acquires the properties and met
 
 It promotes code reusability and reduces code duplication.
 
-**Q37. What are the different types of inheritance in Python?**
+
+----
+
+### Q37. What are the different types of inheritance in Python?
 
 **Answer:**
 
@@ -460,7 +564,10 @@ Python supports the following types:
 4. Hierarchical inheritance.
 5. Hybrid inheritance.
 
-**Q38. What is polymorphism in Python?**
+
+----
+
+### Q38. What is polymorphism in Python?
 
 **Answer:**
 
@@ -468,7 +575,10 @@ Polymorphism means one interface can be used with different types of objects.
 
 It allows the same method or operation to behave differently depending on the object.
 
-**Q39. What is encapsulation in Python?**
+
+----
+
+### Q39. What is encapsulation in Python?
 
 **Answer:**
 
@@ -476,7 +586,10 @@ Encapsulation is the concept of combining data and methods within a class and co
 
 Python uses naming conventions and properties to support encapsulation.
 
-**Q40. What is abstraction in Python?**
+
+----
+
+### Q40. What is abstraction in Python?
 
 **Answer:**
 
@@ -484,9 +597,12 @@ Abstraction means hiding implementation details and exposing only the essential 
 
 Python supports abstraction through abstract classes and abstract methods using the `abc` module.
 
-## **Section 5: Advanced Python Concepts**
+## Section 5: Advanced Python Concepts
 
-**Q41. What is exception handling in Python?**
+
+----
+
+### Q41. What is exception handling in Python?
 
 **Answer:**
 
@@ -500,7 +616,10 @@ Python uses:
 - `finally`
 - `raise`
 
-**Q42. What is the difference between an error and an exception?**
+
+----
+
+### Q42. What is the difference between an error and an exception?
 
 **Answer:**
 
@@ -508,14 +627,20 @@ An error is a broader term for a problem in a program.
 
 An exception is an event that occurs during program execution and can often be handled using exception-handling mechanisms.
 
-**Q43. What is the difference between is and == in Python?**
+
+----
+
+### Q43. What is the difference between is and == in Python?
 
 **Answer:**
 
 - `==` checks whether two objects have equal values.
 - `is` checks whether two references point to the same object.
 
-**Q44. What is the difference between shallow copy and deep copy?**
+
+----
+
+### Q44. What is the difference between shallow copy and deep copy?
 
 **Answer:**
 
@@ -525,7 +650,10 @@ A deep copy creates a new outer object and recursively copies nested objects.
 
 Python provides the `copy` module to perform both operations.
 
-**Q45. What is an iterator in Python?**
+
+----
+
+### Q45. What is an iterator in Python?
 
 **Answer:**
 
@@ -536,7 +664,10 @@ It implements two methods:
 - `__iter__()`
 - `__next__()`
 
-**Q46. What is the difference between iterable and iterator?**
+
+----
+
+### Q46. What is the difference between iterable and iterator?
 
 **Answer:**
 
@@ -544,13 +675,19 @@ An iterable is an object that can return an iterator using `iter()`.
 
 An iterator is an object that produces values one at a time using `next()`.
 
-**Q47. What is list comprehension in Python?**
+
+----
+
+### Q47. What is list comprehension in Python?
 
 **Answer:**
 
 List comprehension is a concise way to create a new list from an iterable using a single expression.
 
-**Q48. What is the Global Interpreter Lock (GIL)?**
+
+----
+
+### Q48. What is the Global Interpreter Lock (GIL)?
 
 **Answer:**
 
@@ -558,7 +695,10 @@ The Global Interpreter Lock (GIL) is a mechanism in traditional CPython builds t
 
 It affects CPU-bound multithreaded programs.
 
-**Q49. What is memory management in Python?**
+
+----
+
+### Q49. What is memory management in Python?
 
 **Answer:**
 
@@ -572,37 +712,40 @@ It uses techniques such as:
 
 These mechanisms help allocate and release memory during program execution.
 
-**Q50. What is the difference between multithreading and multiprocessing?**
+
+----
+
+### Q50. What is the difference between multithreading and multiprocessing?
 
 **Answer:**
 
 - Multithreading uses multiple threads within the same process. Threads share process memory and are useful for I/O-bound tasks.
 - Multiprocessing uses multiple independent processes. It can execute CPU-bound tasks in parallel across multiple CPU cores.
 
-## **Recommended Python Interview Preparation Order**
+## Recommended Python Interview Preparation Order
 
 For interview preparation, I recommend studying Python in the following sequence:
 
-1. **Python Fundamentals**
+1. Python Fundamentals
 
    Variables, data types, operators, type casting and memory management.
-2. **Python Data Structures**
+2. Python Data Structures
 
    List, Tuple, Set, Dictionary, indexing and slicing.
-3. **Functions**
+3. Functions
 
    Arguments, lambda, recursion, generators and decorators.
-4. **Object-Oriented Programming**
+4. Object-Oriented Programming
 
    Class, object, inheritance, polymorphism, encapsulation and abstraction.
-5. **Advanced Python**
+5. Advanced Python
 
    Iterators, exception handling, GIL, memory management and multithreading.
-6. **Python Coding Interview Questions**
+6. Python Coding Interview Questions
 
    Strings, lists, dictionaries, patterns, sorting and problem-solving.
-7. **Python for Data Engineering**
+7. Python for Data Engineering
 
    File handling, JSON, APIs, Pandas, NumPy, database connectivity and PySpark.
 
-**My recommendation:** First complete these 50 theoretical questions. Then practice Python coding questions and move towards Python concepts specifically required for Data Engineering interviews.
+My recommendation: First complete these 50 theoretical questions. Then practice Python coding questions and move towards Python concepts specifically required for Data Engineering interviews.
