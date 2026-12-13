@@ -2,10 +2,6 @@
 
 
 <h1 align="center">🐍 Python Interview Questions and Answers</h1>
-<!-- <h3 align="center">Part 1</h3>
-
-
-<!-- ## Section 1: Python Fundamentals -->
 
 ### Q1. What is Python?
 
@@ -102,10 +98,12 @@ Python is dynamically typed because we do not need to declare the data type of a
 
 The type is determined at runtime based on the assigned value.
 
-Example:
+**Example:**
 
-```
-x = 100x = "Ashish"x = 10.5
+```python
+x = 100
+x = "Ashish"
+x = 10.5
 ```
 
 Here, the same variable can reference values of different data types.
@@ -134,10 +132,12 @@ A variable is a name that refers to an object stored in memory.
 
 Variables are used to store and access data during program execution.
 
-Example:
+**Example:**
 
-```
-name = "Ashish"age = 30salary = 45000
+```python
+name = "Ashish"
+age = 30
+salary = 45000
 ```
 
 
@@ -172,10 +172,16 @@ Examples:
 - Mutable: List, Dictionary, Set, Bytearray.
 - Immutable: Integer, Float, String, Tuple, Boolean, Frozenset.
 
-Example:
+**Example:**
 
-```
-# Mutablenumbers = [10, 20, 30]numbers[0] = 100# Immutablename = "Ashish"# name[0] = "R"  # TypeError
+```python
+# Mutable
+numbers = [10, 20, 30]
+numbers[0] = 100
+
+# Immutable
+name = "Ashish"
+# name[0] = "R"  # TypeError
 ```
 
 ## Section 2: Python Data Structures
@@ -189,9 +195,9 @@ Example:
 
 A list is an ordered, mutable collection that allows duplicate elements and supports storing different data types.
 
-Example:
+**Example:**
 
-```
+```python
 numbers = [10, 20, 30, 40]
 ```
 
@@ -204,9 +210,9 @@ numbers = [10, 20, 30, 40]
 
 A tuple is an ordered and immutable collection that allows duplicate elements.
 
-Example:
+**Example:**
 
-```
+```python
 numbers = (10, 20, 30, 40)
 ```
 
@@ -221,10 +227,14 @@ A dictionary is a mutable collection that stores data in key-value pairs.
 
 Dictionary keys must be hashable and unique.
 
-Example:
+**Example:**
 
-```
-employee = {    "name": "Ashish",    "age": 30,    "salary": 45000}
+```python
+employee = {
+    "name": "Ashish",
+    "age": 30,
+    "salary": 45000
+}
 ```
 
 
@@ -236,10 +246,12 @@ employee = {    "name": "Ashish",    "age": 30,    "salary": 45000}
 
 A set is an unordered collection of unique elements. It does not allow duplicate values.
 
-Example:
+**Example:**
 
-```
-numbers = {10, 20, 30, 10}print(numbers)# {10, 20, 30}
+```python
+numbers = {10, 20, 30, 10}
+print(numbers)
+# {10, 20, 30}
 ```
 
 
@@ -265,10 +277,12 @@ Indexing is used to access individual elements from a sequence using their posit
 
 Python supports positive and negative indexing.
 
-Example:
+**Example:**
 
-```
-name = "Ashish"print(name[0])   # Aprint(name[-1])  # h
+```python
+name = "Ashish"
+print(name[0])   # A
+print(name[-1])  # h
 ```
 
 
@@ -282,14 +296,16 @@ Slicing is used to extract a portion of a sequence such as a string, list, or tu
 
 Syntax:
 
-```
+```python
 sequence[start:stop:step]
 ```
 
-Example:
+**Example:**
 
-```
-numbers = [10, 20, 30, 40, 50]print(numbers[1:4])# [20, 30, 40]
+```python
+numbers = [10, 20, 30, 40, 50]
+print(numbers[1:4])
+# [20, 30, 40]
 ```
 
 
@@ -302,10 +318,16 @@ numbers = [10, 20, 30, 40, 50]print(numbers[1:4])# [20, 30, 40]
 - `append()` adds one element to the end of a list.
 - `extend()` adds multiple elements from an iterable to the list.
 
-Example:
+**Example:**
 
-```
-numbers = [10, 20]numbers.append([30, 40])# [10, 20, [30, 40]]numbers = [10, 20]numbers.extend([30, 40])# [10, 20, 30, 40]
+```python
+numbers = [10, 20]
+numbers.append([30, 40])
+# [10, 20, [30, 40]]
+
+numbers = [10, 20]
+numbers.extend([30, 40])
+# [10, 20, 30, 40]
 ```
 
 
@@ -328,10 +350,16 @@ numbers = [10, 20]numbers.append([30, 40])# [10, 20, [30, 40]]numbers = [10, 20]
 
 A nested list is a list that contains another list as an element.
 
-Example:
+**Example:**
 
-```
-numbers = [    [10, 20],    [30, 40],    [50, 60]]print(numbers[0][1])# 20
+```python
+numbers = [
+    [10, 20],
+    [30, 40],
+    [50, 60]
+]
+print(numbers[0][1])
+# 20
 ```
 
 ## Section 3: Functions in Python
@@ -347,10 +375,13 @@ A function is a reusable block of code designed to perform a specific task.
 
 Functions help improve code reusability, readability, and maintainability.
 
-Example:
+**Example:**
 
-```
-def greet():    print("Hello Ashish")greet()
+```python
+def greet():
+    print("Hello Ashish")
+
+greet()
 ```
 
 
@@ -365,8 +396,14 @@ def greet():    print("Hello Ashish")greet()
 
 Examples:
 
-```
-# Built-inprint("Hello")len("Ashish")# User-defineddef add(a, b):    return a + b
+```python
+# Built-in
+print("Hello")
+len("Ashish")
+
+# User-defined
+def add(a, b):
+    return a + b
 ```
 
 
@@ -394,10 +431,17 @@ Python supports different types of arguments:
 
 `kwargs` allows a function to accept a variable number of keyword arguments.
 
-Example:
+**Example:**
 
-```
-def display(args):    print(args)def employee(kwargs):    print(kwargs)display(10, 20, 30)employee(name="Ashish", age=30)
+```python
+def display(*args):
+    print(args)
+
+def employee(**kwargs):
+    print(kwargs)
+
+display(10, 20, 30)
+employee(name="Ashish", age=30)
 ```
 
 
@@ -411,10 +455,12 @@ A lambda function is a small anonymous function defined using the `lambda` keywo
 
 It can contain only one expression.
 
-Example:
+**Example:**
 
-```
-square = lambda x: x  xprint(square(5))# 25
+```python
+square = lambda x: x * x
+print(square(5))
+# 25
 ```
 
 
@@ -726,26 +772,27 @@ These mechanisms help allocate and release memory during program execution.
 
 For interview preparation, I recommend studying Python in the following sequence:
 
-1. Python Fundamentals
+**1. Python Fundamentals**
+- Variables, data types, operators, type casting and memory management.
+  
+**2. Python Data Structures**
+- List, Tuple, Set, Dictionary, indexing and slicing.
 
-   Variables, data types, operators, type casting and memory management.
-2. Python Data Structures
+**3. Functions**
+- Arguments, lambda, recursion, generators and decorators.
 
-   List, Tuple, Set, Dictionary, indexing and slicing.
-3. Functions
+**4. Object-Oriented Programming**
+- Class, object, inheritance, polymorphism, encapsulation and abstraction.
 
-   Arguments, lambda, recursion, generators and decorators.
-4. Object-Oriented Programming
+**5. Advanced Python**
+- Iterators, exception handling, GIL, memory management and multithreading.
 
-   Class, object, inheritance, polymorphism, encapsulation and abstraction.
-5. Advanced Python
+**6. Python Coding Interview Questions**
+- Strings, lists, dictionaries, patterns, sorting and problem-solving.
 
-   Iterators, exception handling, GIL, memory management and multithreading.
-6. Python Coding Interview Questions
+**7. Python for Data Engineering**
+- File handling, JSON, APIs, Pandas, NumPy, database connectivity and PySpark.
 
-   Strings, lists, dictionaries, patterns, sorting and problem-solving.
-7. Python for Data Engineering
-
-   File handling, JSON, APIs, Pandas, NumPy, database connectivity and PySpark.
-
-My recommendation: First complete these 50 theoretical questions. Then practice Python coding questions and move towards Python concepts specifically required for Data Engineering interviews.
+> **My recommendation**
+> - First complete these 50 theoretical questions. T
+> - Then practice Python coding questions and move towards Python concepts specifically required for Data Engineering interviews.
