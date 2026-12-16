@@ -1,4 +1,5 @@
-# Top 20 Python Coding Interview Programs
+
+<h1 align="center">Top 20 Python Coding Interview Programs</h1>
 
 ## 1. Basic Python Programs
 
