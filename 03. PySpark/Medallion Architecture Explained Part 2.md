@@ -1,6 +1,8 @@
-# Medallion Architecture – Complete Documentation (Beginner to Advanced)
+<!-- #  – Complete Documentation (Beginner to Advanced) -->
 
-The Data Engineer | By Ashish Zope | @decode.dataengineer
+<h1 align="center">Medallion Architecture</h1>
+<h3 align="center">Complete Documentation (Beginner to Advanced)</h3>
+<!-- The Data Engineer | By Ashish Zope | @decode.dataengineer -->
 
 ## 1. Introduction to Medallion Architecture
 
@@ -68,8 +70,19 @@ The complete architecture consists of data sources, ingestion mechanisms, three 
 
 ![alt text](image-5.png)
 
+### 2.1 Components of the Architecture
 
-### 2.1 Architecture Flow
+| Component      | Responsibility                      |
+| -------------- | ----------------------------------- |
+| Data Sources   | Generate source data                |
+| Data Ingestion | Extract and load source data        |
+| Bronze         | Store raw data                      |
+| Silver         | Clean and standardize data          |
+| Gold           | Prepare business-ready datasets     |
+| Consumption    | Support reporting, analytics and ML |
+
+
+### 2.2 Architecture Flow
 
 ```
                   DATA SOURCES
@@ -102,57 +115,7 @@ The complete architecture consists of data sources, ingestion mechanisms, three 
        Power BI     Tableau       ML/AI
 ```
 
-### 2.2 Components of the Architecture
 
-| Component      | Responsibility                      |
-| -------------- | ----------------------------------- |
-| Data Sources   | Generate source data                |
-| Data Ingestion | Extract and load source data        |
-| Bronze         | Store raw data                      |
-| Silver         | Clean and standardize data          |
-| Gold           | Prepare business-ready datasets     |
-| Consumption    | Support reporting, analytics and ML |
-
-### 2.3 Data Flow Explanation
-
-Step 1: Data Sources
-
-Data originates from different systems, such as databases, applications, APIs, and flat files.
-
-Example:
-
-- Employee database.
-- Customer database.
-- Banking transaction system.
-- Loan management system.
-
-Step 2: Data Ingestion
-
-Data is extracted from source systems using batch or streaming ingestion mechanisms.
-
-Examples:
-
-- Apache Kafka.
-- Azure Data Factory.
-- Databricks Auto Loader.
-- Apache NiFi.
-- Database CDC tools.
-
-Step 3: Bronze Layer
-
-The incoming data is stored in its original form with ingestion metadata.
-
-Step 4: Silver Layer
-
-The raw data is cleaned, validated, standardized, and deduplicated.
-
-Step 5: Gold Layer
-
-Business transformations and aggregations are performed.
-
-Step 6: Data Consumption
-
-Final datasets are consumed by BI tools, analytical applications, data scientists, and machine learning systems.
 
 # 3. Bronze Layer – Raw Data
 
