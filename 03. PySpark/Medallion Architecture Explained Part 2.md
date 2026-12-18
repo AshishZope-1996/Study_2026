@@ -190,26 +190,44 @@ Additional metadata:
 
 Step 1: Create Spark Session
 
-```
-from pyspark.sql import SparkSessionfrom pyspark.sql.functions import current_timestamp, input_file_namespark = SparkSession.builder \    .appName("AshishApplication") \    .getOrCreate()
+```python
+from pyspark.sql import SparkSession
+from pyspark.sql.functions import current_timestamp, input_file_name
+
+spark = (
+    SparkSession.builder
+    .appName("AshishApplication")
+    .getOrCreate()
+)
 ```
 
 Step 2: Read Source Data
 
-```
-df = spark.read \    .option("header", True) \    .option("inferSchema", True) \    .csv("/data/source/employee.csv")
+```python
+df = (
+    spark.read
+    .option("header", True)
+    .option("inferSchema", True)
+    .csv("/data/source/employee.csv")
+)
 ```
 
 Step 3: Add Ingestion Metadata
 
-```
-bronze_df = df.withColumn(    "ingestion_timestamp",    current_timestamp()).withColumn(    "source_file_name",    input_file_name())
+```python
+bronze_df = (
+    df.withColumn("ingestion_timestamp", current_timestamp())
+    .withColumn("source_file_name", input_file_name())
+)
 ```
 
 Step 4: Write Bronze Data
 
-```
-bronze_df.write \    .format("delta") \    .mode("append") \    .save("/data/bronze/employee")
+```python
+bronze_df.write \
+    .format("delta") \
+    .mode("append") \
+    .save("/data/bronze/employee")
 ```
 
 ## 3.6 Important Bronze Layer Concepts
@@ -278,8 +296,12 @@ Source data:
 
 PySpark:
 
-```
-from pyspark.sql.functions import coldf_clean = df.fillna({    "department": "Unknown"})
+```python
+from pyspark.sql.functions import col
+
+df_clean = df.fillna({
+    "department": "Unknown"
+})
 ```
 
 ### B. Removing Duplicate Records
@@ -296,24 +318,44 @@ We need to retain the latest record for each employee.
 
 PySpark:
 
-```
-from pyspark.sql.window import Windowfrom pyspark.sql.functions import row_number, colwindow_spec = Window.partitionBy("employee_id") \    .orderBy(col("updated_date").desc())dedup_df = df.withColumn(    "row_num",    row_number().over(window_spec)).filter(    col("row_num") == 1).drop("row_num")
+```python
+from pyspark.sql.window import Window
+from pyspark.sql.functions import row_number, col
+
+window_spec = (
+    Window.partitionBy("employee_id")
+    .orderBy(col("updated_date").desc())
+)
+
+dedup_df = (
+    df.withColumn("row_num", row_number().over(window_spec))
+    .filter(col("row_num") == 1)
+    .drop("row_num")
+)
 ```
 
 ### C. Data Type Conversion
 
 Source data may contain numeric values stored as strings.
 
-```
-from pyspark.sql.functions import coldf = df.withColumn(    "salary",    col("salary").cast("double"))
+```python
+from pyspark.sql.functions import col
+
+df = df.withColumn(
+    "salary",
+    col("salary").cast("double")
+)
 ```
 
 For production pipelines, invalid conversions should be detected and handled instead of silently treating them as valid data.
 
 ### D. Column Standardization
 
-```
-df = df.withColumnRenamed(    "EmployeeName",    "employee_name")
+```python
+df = df.withColumnRenamed(
+    "EmployeeName",
+    "employee_name"
+)
 ```
 
 ### E. Data Validation
@@ -325,8 +367,16 @@ Example validation rules:
 - Employee name must not be empty.
 - Department must belong to an approved department list.
 
-```
-valid_df = df.filter(    (col("employee_id").isNotNull()) &    (col("salary") > 0))invalid_df = df.filter(    (col("employee_id").isNull()) |    (col("salary") <= 0))
+```python
+valid_df = df.filter(
+    (col("employee_id").isNotNull()) &
+    (col("salary") > 0)
+)
+
+invalid_df = df.filter(
+    (col("employee_id").isNull()) |
+    (col("salary") <= 0)
+)
 ```
 
 ## 4.4 Joining Multiple Datasets
@@ -351,8 +401,20 @@ Department Dataset
 
 PySpark:
 
-```
-employee_df = spark.read.format("delta").load(    "/data/bronze/employee")department_df = spark.read.format("delta").load(    "/data/bronze/department")silver_df = employee_df.join(    department_df,    "department_id",    "left")
+```python
+employee_df = spark.read.format("delta").load(
+    "/data/bronze/employee"
+)
+
+department_df = spark.read.format("delta").load(
+    "/data/bronze/department"
+)
+
+silver_df = employee_df.join(
+    department_df,
+    "department_id",
+    "left"
+)
 ```
 
 Expected output:
@@ -365,8 +427,11 @@ Expected output:
 
 ## 4.5 Writing Silver Data
 
-```
-silver_df.write \    .format("delta") \    .mode("overwrite") \    .save("/data/silver/employee")
+```python
+silver_df.write \
+    .format("delta") \
+    .mode("overwrite") \
+    .save("/data/silver/employee")
 ```
 
 For production incremental pipelines, use an appropriate upsert or incremental processing strategy rather than blindly overwriting the entire dataset.
@@ -430,8 +495,18 @@ Calculate department-wise:
 
 PySpark:
 
-```
-from pyspark.sql.functions import (    count,    sum,    avg,    max)gold_df = silver_df.groupBy(    "department").agg(    count("employee_id").alias("total_employees"),    sum("salary").alias("total_salary"),    avg("salary").alias("average_salary"),    max("salary").alias("maximum_salary"))
+```python
+from pyspark.sql.functions import count, sum, avg, max
+
+gold_df = (
+    silver_df.groupBy("department")
+    .agg(
+        count("employee_id").alias("total_employees"),
+        sum("salary").alias("total_salary"),
+        avg("salary").alias("average_salary"),
+        max("salary").alias("maximum_salary")
+    )
+)
 ```
 
 Expected Output:
@@ -488,8 +563,11 @@ DIM_DATE ---- FACT_SALES ---- DIM_PRODUCT
 
 ## 5.6 Writing Gold Data
 
-```
-gold_df.write \    .format("delta") \    .mode("overwrite") \    .save("/data/gold/department_salary")
+```python
+gold_df.write \
+    .format("delta") \
+    .mode("overwrite") \
+    .save("/data/gold/department_salary")
 ```
 
 Gold datasets can then be consumed by Power BI, Tableau, SQL analytics engines, and machine learning applications.
@@ -539,56 +617,116 @@ HR APPLICATION
 
 ## 6.3 Step 1: Read Source Data
 
-```
-source_df = spark.read \    .option("header", True) \    .option("inferSchema", True) \    .csv("/data/source/employee.csv")
+```python
+source_df = (
+    spark.read
+    .option("header", True)
+    .option("inferSchema", True)
+    .csv("/data/source/employee.csv")
+)
 ```
 
 ## 6.4 Step 2: Store in Bronze
 
-```
-from pyspark.sql.functions import current_timestampbronze_df = source_df.withColumn(    "ingestion_timestamp",    current_timestamp())bronze_df.write \    .format("delta") \    .mode("append") \    .save("/data/bronze/employee")
+```python
+from pyspark.sql.functions import current_timestamp
+
+bronze_df = source_df.withColumn(
+    "ingestion_timestamp",
+    current_timestamp()
+)
+
+bronze_df.write \
+    .format("delta") \
+    .mode("append") \
+    .save("/data/bronze/employee")
 ```
 
 ## 6.5 Step 3: Read Bronze Data
 
-```
-bronze_df = spark.read \    .format("delta") \    .load("/data/bronze/employee")
+```python
+bronze_df = (
+    spark.read
+    .format("delta")
+    .load("/data/bronze/employee")
+)
 ```
 
 ## 6.6 Step 4: Clean Data
 
-```
-from pyspark.sql.functions import col, trim, uppersilver_df = bronze_df \    .filter(col("employee_id").isNotNull()) \    .withColumn(        "employee_name",        trim(col("employee_name"))    ) \    .withColumn(        "department",        upper(trim(col("department")))    ) \    .withColumn(        "salary",        col("salary").cast("double")    )
+```python
+from pyspark.sql.functions import col, trim, upper
+
+silver_df = (
+    bronze_df
+    .filter(col("employee_id").isNotNull())
+    .withColumn("employee_name", trim(col("employee_name")))
+    .withColumn("department", upper(trim(col("department"))))
+    .withColumn("salary", col("salary").cast("double"))
+)
 ```
 
 ## 6.7 Step 5: Remove Duplicates
 
-```
-from pyspark.sql.window import Windowfrom pyspark.sql.functions import row_numberwindow_spec = Window.partitionBy(    "employee_id").orderBy(    col("updated_date").desc())silver_df = silver_df.withColumn(    "rn",    row_number().over(window_spec)).filter(    col("rn") == 1).drop("rn")
+```python
+from pyspark.sql.window import Window
+from pyspark.sql.functions import row_number, col
+
+window_spec = (
+    Window.partitionBy("employee_id")
+    .orderBy(col("updated_date").desc())
+)
+
+silver_df = (
+    silver_df.withColumn("rn", row_number().over(window_spec))
+    .filter(col("rn") == 1)
+    .drop("rn")
+)
 ```
 
 ## 6.8 Step 6: Store Silver Data
 
-```
-silver_df.write \    .format("delta") \    .mode("overwrite") \    .save("/data/silver/employee")
+```python
+silver_df.write \
+    .format("delta") \
+    .mode("overwrite") \
+    .save("/data/silver/employee")
 ```
 
 ## 6.9 Step 7: Create Gold Aggregation
 
-```
-from pyspark.sql.functions import count, sum, avggold_df = silver_df.groupBy(    "department").agg(    count("employee_id").alias("employee_count"),    sum("salary").alias("total_salary"),    avg("salary").alias("average_salary"))
+```python
+from pyspark.sql.functions import count, sum, avg
+
+gold_df = (
+    silver_df.groupBy("department")
+    .agg(
+        count("employee_id").alias("employee_count"),
+        sum("salary").alias("total_salary"),
+        avg("salary").alias("average_salary")
+    )
+)
 ```
 
 ## 6.10 Step 8: Store Gold Data
 
-```
-gold_df.write \    .format("delta") \    .mode("overwrite") \    .save("/data/gold/department_summary")
+```python
+gold_df.write \
+    .format("delta") \
+    .mode("overwrite") \
+    .save("/data/gold/department_summary")
 ```
 
 ## 6.11 Step 9: Consume Gold Data
 
-```
-result_df = spark.read \    .format("delta") \    .load("/data/gold/department_summary")result_df.show()
+```python
+result_df = (
+    spark.read
+    .format("delta")
+    .load("/data/gold/department_summary")
+)
+
+result_df.show()
 ```
 
 This completes a basic end-to-end Medallion Architecture pipeline.
@@ -637,8 +775,12 @@ Schema Evolution allows supported schema changes to be incorporated into existin
 
 Example:
 
-```
-df.write \    .format("delta") \    .mode("append") \    .option("mergeSchema", "true") \    .save("/data/bronze/employee")
+```python
+df.write \
+    .format("delta") \
+    .mode("append") \
+    .option("mergeSchema", "true") \
+    .save("/data/bronze/employee")
 ```
 
 This example enables supported schema merging during the write.
@@ -649,8 +791,8 @@ Time Travel allows users to query previous versions of Delta tables.
 
 Example:
 
-```
-SELECT 
+```sql
+SELECT *
 FROM delta.`/data/silver/employee`
 VERSION AS OF 5;
 ```
@@ -668,16 +810,19 @@ MERGE INTO supports inserting, updating, and optionally deleting records based o
 
 Example:
 
-```
+```sql
 MERGE INTO target_employee AS target
 USING source_employee AS source
 ON target.employee_id = source.employee_id
 
 WHEN MATCHED THEN
-    UPDATE SET 
+    UPDATE SET
+        target.employee_name = source.employee_name,
+        target.salary = source.salary
 
 WHEN NOT MATCHED THEN
-    INSERT ;
+    INSERT (employee_id, employee_name, salary)
+    VALUES (source.employee_id, source.employee_name, source.salary);
 ```
 
 This is commonly used for incremental data processing and CDC pipelines.
@@ -798,7 +943,7 @@ main
 
 Example SQL:
 
-```
+```sql
 CREATE SCHEMA IF NOT EXISTS main.bronze;
 
 CREATE SCHEMA IF NOT EXISTS main.silver;
@@ -880,8 +1025,11 @@ Partitioning divides large datasets into smaller logical sections.
 
 Example:
 
-```
-df.write \    .format("delta") \    .partitionBy("department") \    .save("/data/silver/employee")
+```python
+df.write \
+    .format("delta") \
+    .partitionBy("department") \
+    .save("/data/silver/employee")
 ```
 
 Partitioning can improve query performance when queries filter on the partition column. Avoid creating too many small partitions.
@@ -890,7 +1038,7 @@ Partitioning can improve query performance when queries filter on the partition 
 
 Delta Lake supports OPTIMIZE to compact small files.
 
-```
+```sql
 OPTIMIZE main.silver.employee;
 ```
 
@@ -898,7 +1046,7 @@ OPTIMIZE main.silver.employee;
 
 Z-Ordering co-locates related data to improve data skipping for suitable query patterns.
 
-```
+```sql
 OPTIMIZE main.silver.employee
 ZORDER BY (employee_id);
 ```
@@ -988,73 +1136,73 @@ Important governance capabilities:
 
 ## 13.1 Theoretical Questions
 
-Q1. What is Medallion Architecture?
+### Q1. What is Medallion Architecture?
 
 Medallion Architecture is a data design pattern that organizes data into Bronze, Silver, and Gold layers to progressively improve data quality and business readiness.
 
-Q2. What is the purpose of the Bronze Layer?
+### Q2. What is the purpose of the Bronze Layer?
 
 It stores raw data from source systems while preserving source information and ingestion metadata.
 
-Q3. What is the purpose of the Silver Layer?
+### Q3. What is the purpose of the Silver Layer?
 
 It stores cleaned, standardized, validated, and deduplicated data.
 
-Q4. What is the purpose of the Gold Layer?
+### Q4. What is the purpose of the Gold Layer?
 
 It stores business-ready datasets designed for reporting, analytics, and machine learning.
 
-Q5. Can we directly move data from Bronze to Gold?
+### Q5. Can we directly move data from Bronze to Gold?
 
 Yes, when the business requirement is simple and the intermediate transformations are unnecessary. However, a consistent Silver layer is beneficial for reusable cleansing and validation.
 
-Q6. What is Delta Lake?
+### Q6. What is Delta Lake?
 
 Delta Lake is an open-source storage framework that adds ACID transactions, schema enforcement, and other reliability features to data lakes.
 
-Q7. What is the difference between SCD Type 1 and Type 2?
+### Q7. What is the difference between SCD Type 1 and Type 2?
 
 Type 1 overwrites existing data, while Type 2 preserves historical changes by maintaining multiple versions of a record.
 
-Q8. What is CDC?
+### Q8. What is CDC?
 
 Change Data Capture identifies and captures inserts, updates, and deletes from source systems.
 
-Q9. What is Time Travel?
+### Q9. What is Time Travel?
 
 Time Travel allows querying previous versions of Delta tables.
 
-Q10. What is the purpose of the Gold Layer in BI?
+### Q10. What is the purpose of the Gold Layer in BI?
 
 It provides prepared and optimized datasets for business reporting and analytical consumption.
 
 ## 13.2 Scenario-Based Questions
 
-Scenario 1: Duplicate Employee Records
+> Scenario 1: Duplicate Employee Records
 
 You receive multiple records for the same employee. How do you retain only the latest record?
 
 Solution: Use Window Functions with `row_number()` partitioned by employee ID and ordered by the updated timestamp.
 
-Scenario 2: Missing Department Values
+> Scenario 2: Missing Department Values
 
 Some employee records have NULL department values.
 
 Solution: Apply appropriate business rules, such as replacing missing departments with Unknown or routing records for investigation.
 
-Scenario 3: Employee Salary Changes
+> Scenario 3: Employee Salary Changes
 
 An employee's salary changes every month, and historical salary information must be maintained.
 
 Solution: Implement SCD Type 2 or a suitable historical fact model, depending on the business requirement.
 
-Scenario 4: New Columns in Source Data
+> Scenario 4: New Columns in Source Data
 
 The source system introduces additional columns.
 
 Solution: Evaluate the schema change, validate compatibility, and implement controlled schema evolution.
 
-Scenario 5: Pipeline Failure
+> Scenario 5: Pipeline Failure
 
 The Silver pipeline fails after Bronze ingestion.
 
