@@ -1,6 +1,56 @@
 ![alt text](image-12.png)
 
-# **Data Engineer Roadmap 2027 🚀**
+<div align="center">
+
+# **Data Engineer Roadmap 2027**
+
+### **A practical 6-month roadmap from fundamentals to production-ready data engineering**
+
+![Status](https://img.shields.io/badge/Status-Active-success)
+![Level](https://img.shields.io/badge/Level-Beginner_to_Advanced-blue)
+![Focus](https://img.shields.io/badge/Focus-Data_Engineering-0078D4)
+
+</div>
+
+> **How to use this guide:** Move through the sections in order, complete the exercises, build the projects, and revisit difficult topics until you can explain and implement them from memory.
+
+---
+
+## **Roadmap at a Glance**
+
+| Area | Core skills |
+| --- | --- |
+| Foundations | Python, SQL, Linux, Git |
+| Data platforms | Hadoop, Spark, Databricks, Delta Lake |
+| Delivery | Airflow, Kafka, dbt, Docker, CI/CD |
+| Cloud & governance | AWS, Azure, GCP, quality, security |
+| Career readiness | System design, projects, interview preparation |
+
+## **Table of Contents**
+
+- [1. Programming Fundamentals - Python](#1-programming-fundamentals--python)
+- [2. SQL & Database Fundamentals](#2-sql--database-fundamentals)
+- [3. Database Design & Data Modeling](#3-database-design--data-modeling)
+- [4. Linux & Shell Scripting](#4-linux--shell-scripting)
+- [5. Git & Version Control](#5-git--version-control)
+- [6. Big Data Fundamentals](#6-big-data-fundamentals)
+- [7. Apache Spark & PySpark](#7-apache-spark--pyspark)
+- [8. Data Warehousing & ETL Architecture](#8-data-warehousing--etl-architecture)
+- [9. Cloud Computing](#9-cloud-computing)
+- [10. Databricks & Delta Lake](#10-databricks--delta-lake)
+- [11. Data Pipeline Orchestration - Apache Airflow](#11-data-pipeline-orchestration--apache-airflow)
+- [12. Streaming Data Engineering - Apache Kafka](#12-streaming-data-engineering--apache-kafka)
+- [13. dbt - Data Build Tool](#13-dbt--data-build-tool)
+- [14. DevOps, Docker & CI/CD](#14-devops-docker--cicd)
+- [15. Data Quality, Governance & Observability](#15-data-quality-governance--observability)
+- [16. Advanced Data Engineering & System Design](#16-advanced-data-engineering--system-design)
+- [17. AI & Modern Data Engineering](#17-ai--modern-data-engineering)
+- [18. Real-World Data Engineering Projects](#18-real-world-data-engineering-projects)
+- [19. Six-Month Learning Plan](#19-six-month-data-engineer-learning-plan)
+- [20. Interview Preparation](#20-data-engineer-interview-preparation)
+- [21. Recommended Learning Resources](#21-recommended-official-learning-resources)
+
+---
 
 # **1. Programming Fundamentals – Python**
 
@@ -168,7 +218,7 @@ SQL is a core skill for every Data Engineer. You should become comfortable writi
 - Microsoft SQL Server
 - Oracle Database
 
-**Recommendation:** Start with PostgreSQL and become strong in advanced SQL.
+> **Recommendation:** Start with PostgreSQL and build strong advanced SQL skills.
 
 # **3. Database Design & Data Modeling**
 
@@ -1153,7 +1203,7 @@ Theory alone is not enough. Build projects that demonstrate your ability to desi
 
 [Medium](https://images.openai.com/static-rsc-4/qM8fSOWC21-gcqzPjXrLS4-5xNv2MobmvHjialtBXIYJO79_bSzsfNjKkwlSkGsaULIyZ4jKHB-P4clzNyR_P3djLpv0Froe6egXiFfzgWo3-QyU2P_8zTdSim-gWQEozuFPu12WiykxU0iAOgES6tASAy6j2xKma8WInvLR7S4?purpose=inline)
 
-**Project 1 – End-to-End ETL Pipeline**
+### **Project 1 — End-to-End ETL Pipeline**
 
 - Extract from APIs and databases.
 - Transform using PySpark.
@@ -1163,7 +1213,7 @@ Theory alone is not enough. Build projects that demonstrate your ability to desi
 
 [The "Medallion Architecture" Pioneered by Databricks Is Just a Floor Plan. It is Not an Architecture of Data Platform. I Never Was.   My mentor Dan L. from DataVaultAlliance say: “The Medallion… | Martin Šafránek | 30 comments](https://images.openai.com/static-rsc-4/F3HTlSDHNdORyeuuAtB9Vlg02DEtMRVlNWbxB0WRaf8GJ7xQ1li6ez70eiFItY6p7C-6QlPk9ysOYebJinWQL7_gh1lLqyYhDqTj88Bg8GMfNcmqGxhxs-JFceTto4qaczW-jIbvAfdhP1a0yTuL82QT9d1JqLfgMKTi-gkTOCg?purpose=inline)
 
-**Project 2 – Medallion Architecture**
+### **Project 2 — Medallion Architecture**
 
 - Implement Bronze, Silver and Gold.
 - Use Delta Lake.
@@ -1173,7 +1223,7 @@ Theory alone is not enough. Build projects that demonstrate your ability to desi
 
 [Streaming Architecture with Apache Spark and Kafka](https://images.openai.com/static-rsc-4/c7dFTjGmR7N6BvrhepPA8l4G8nPMo9d33dSP4oRyEpgmCt0t1yCK0Bfw6x6uHJOh5J-LV52nKLuKA7y1pBEscszaThNGhPHa4Dj0_oYpafcn-m_usnQEgM591N0klc7ZsPMrE3Ppj1GHVH9lE_VFhheGc38LHkDJHylVOgU4tTc?purpose=inline)
 
-**Project 3 – Real-Time Streaming**
+### **Project 3 — Real-Time Streaming**
 
 - Kafka producer and consumer.
 - Spark Structured Streaming.
@@ -1183,7 +1233,7 @@ Theory alone is not enough. Build projects that demonstrate your ability to desi
 
 [GitHub - dogukannulu/aws_end_to_end_streaming_pipeline: An AWS Data Engineering End-to-End Project (Glue, Lambda, Kinesis, Redshift, QuickSight, Athena, EC2, S3)](https://images.openai.com/static-rsc-4/Ydnd4NOieX3satDobnfTFYWMaxDtQLoCsQenigdHE6uPRHoj06Zo8Mp7o9B29H07G-ofEZ9-4FHjCJRcYtE7mDtCQX8hHYBPXDPAVVfHIwXD6abFYiiyROmjl01HrRQNKgYEPSHkhEFZDtSTMu8-cB3NoojZK4uKY9uHnxVCiFE?purpose=inline)
 
-**Project 4 – Cloud Data Engineering**
+### **Project 4 — Cloud Data Engineering**
 
 - Cloud storage ingestion.
 - Cloud ETL processing.
@@ -1193,7 +1243,7 @@ Theory alone is not enough. Build projects that demonstrate your ability to desi
 
 [liveBook · Manning](https://images.openai.com/static-rsc-4/TY58ylDzgVp6EpIF8oGFZ4ED3mNZK-KRd5CrUGIEMBS8ZXO6yXp17Unq-ffvmMN5wbmUpwwRTSc1jPVvDQVxIAbXrrOOYmF_UnInFM-a7S1m9V9OKgSMQpw0ToYZWR1kIhimaBGdGEASf1fI8qekSaqIPc5L5IEEPq18ik3ggGw?purpose=inline)
 
-**Project 5 – Automated Data Pipeline**
+### **Project 5 — Automated Data Pipeline**
 
 - Create Airflow DAGs.
 - Schedule ETL jobs.
@@ -1203,7 +1253,7 @@ Theory alone is not enough. Build projects that demonstrate your ability to desi
 
 [4 Database Schema Examples for Various Applications | Airbyte](https://images.openai.com/static-rsc-4/sypTcCcKkLpXZ09_4rwDYIx5OixhuWmr5257Nr3zZJURqh8PZfdDRnLC79MYCyFjKf9b4FEl-TqpZW3jwlTaoB0CKOvqFq6poPGZfpGqFwaIwoGrvYMs2yJyfAlYNTWd0PONwERVhC0q2HH_LyvWVH13RHUyZWz413gAkpGXEAk?purpose=inline)
 
-**Project 6 – Data Warehouse Development**
+### **Project 6 — Data Warehouse Development**
 
 - Design fact and dimension tables.
 - Implement SCD Type 1 and 2.
@@ -1213,7 +1263,7 @@ Theory alone is not enough. Build projects that demonstrate your ability to desi
 
 [Building A Ci/cd Pipeline For Python Applications Using Github Actions  – peerdh.com](https://images.openai.com/static-rsc-4/QQet9BPOPCRvMTBiJAFk-J9itwRW4SvwLfj3Nr922xhNwbTNW_K9T-G6rX-pBTtaD6I7a65-WuwTYTXjYC55kaaGNeWsvFG7c-ge_t_taolJLmc3B2ozHSFhtdPJOMHPyhiuTq2SYCveEZsBmmZedxUWcEL6t_GqPFZKUs77DfU?purpose=inline)
 
-**Project 7 – CI/CD for Data Pipelines**
+### **Project 7 — CI/CD for Data Pipelines**
 
 - Store code in GitHub.
 - Create automated tests.
@@ -1223,7 +1273,7 @@ Theory alone is not enough. Build projects that demonstrate your ability to desi
 
 [Medium](https://images.openai.com/static-rsc-4/7rKse9WLU3zoMuuEEpSS1xQzKawHM1C4jw8LFWN7eN_e_sDmDn-hiBFF35K1d-dLQDp8w9KLk56Uca4NOJI-890CD-zeqQVtCxnbiCIoRobqi90Dhm30p_jUMwChbQWfmGiO02z3cxs-RQLIPB5g8sIC3Jpv8Obhj3mLsorSKfs?purpose=inline)
 
-**Project 8 – AI Data Engineering Pipeline**
+### **Project 8 — AI Data Engineering Pipeline**
 
 - Ingest documents.
 - Process and clean text.
@@ -1242,7 +1292,7 @@ Theory alone is not enough. Build projects that demonstrate your ability to desi
 | 5     | Airflow, Kafka, dbt, CI/CD              | Production pipelines |
 | 6     | Projects, System Design, Interview Prep | Job-ready portfolio  |
 
-**Important:** Six months is an intensive learning target, not a guarantee of job readiness. Your actual timeline depends on your starting level and practical experience.
+> **Important:** Six months is an intensive learning target, not a guarantee of job readiness. Your timeline depends on your starting level and practical experience.
 
 # **20. Data Engineer Interview Preparation**
 
@@ -1303,3 +1353,9 @@ Prepare across all major technical areas.
 | MLflow     | [MLflow Documentation](https://mlflow.org/docs/latest/?utm_source=chatgpt.com)                   |
 
 ----
+
+<div align="center">
+
+**Build consistently. Practice deliberately. Ship real projects.**
+
+</div>
