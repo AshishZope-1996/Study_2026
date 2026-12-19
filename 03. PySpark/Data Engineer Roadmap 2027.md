@@ -2,7 +2,7 @@
 
 <div align="center">
 
-# **Data Engineer Roadmap 2027**
+# Data Engineer Roadmap 2027
 
 ### **A practical 6-month roadmap from fundamentals to production-ready data engineering**
 
@@ -13,7 +13,7 @@
 </div>
 
 > **How to use this guide:** Move through the sections in order, complete the exercises, build the projects, and revisit difficult topics until you can explain and implement them from memory.
-
+<!-- 
 ---
 
 ## **Roadmap at a Glance**
@@ -50,11 +50,11 @@
 - [20. Interview Preparation](#20-data-engineer-interview-preparation)
 - [21. Recommended Learning Resources](#21-recommended-official-learning-resources)
 
----
+--- -->
 
-# **1. Programming Fundamentals – Python**
+# 1. Programming Fundamentals – Python
 
-Foundation
+<!-- Foundation -->
 
 Python is one of the most important programming languages for modern Data Engineering.
 
@@ -128,7 +128,7 @@ Python is one of the most important programming languages for modern Data Engine
 5. Build a reusable Python ETL script.
 6. Create an automated file-processing application.
 
-# **2. SQL & Database Fundamentals**
+# 2. SQL & Database Fundamentals
 
 Must Learn
 
@@ -220,7 +220,7 @@ SQL is a core skill for every Data Engineer. You should become comfortable writi
 
 > **Recommendation:** Start with PostgreSQL and build strong advanced SQL skills.
 
-# **3. Database Design & Data Modeling**
+# 3. Database Design & Data Modeling
 
 Understanding database design is essential for building scalable and maintainable data platforms.
 
@@ -281,7 +281,7 @@ Understanding database design is essential for building scalable and maintainabl
 - Semantic models
 - Data contracts
 
-# **4. Linux & Shell Scripting**
+# 4. Linux & Shell Scripting
 
 Data Engineers frequently work with Linux environments, servers, cloud machines, and automated scripts.
 
@@ -331,11 +331,8 @@ Data Engineers frequently work with Linux environments, servers, cloud machines,
 - Automated ETL execution
 - File validation scripts
 
-# **5. Git & Version Control**
+# 5. Git & Version Control
 
-[EP206: Git Workflow: Essential Commands](https://images.openai.com/static-rsc-4/40dtdarM72a0yrUwHB_bg9WUb_nVlkAhzaFgk9tfxpASoWxO5uBJkru3OucmIBp1UoVcSD__fRMg8i2xB9-kj_MbS4Cdc7O1BrmYVGtZEDcE-rNX8Q6K3KGajpSqgjO1u5qaI3yYJeimPIE54m3tglatl5q3MI0zByGrCDKYtpI?purpose=inline)
-
-[blog.bytebytego.com](https://blog.bytebytego.com/p/ep206-git-workflow-essential-commands?utm_source=chatgpt.com)
 
 Git is used to manage source code, collaborate with teams, and maintain project history.
 
@@ -372,7 +369,7 @@ Git is used to manage source code, collaborate with teams, and maintain project 
 
 Create a GitHub repository for your Python ETL and PySpark projects. Maintain separate development and production branches.
 
-# **6. Big Data Fundamentals**
+# 6. Big Data Fundamentals
 
 Core Big Data Concepts
 
@@ -438,7 +435,7 @@ Big Data technologies are designed to process datasets that cannot be efficientl
 - Distributed execution
 - Resource allocation
 
-# **7. Apache Spark & PySpark**
+# 7. Apache Spark & PySpark
 
 Core Data Engineering Skill
 
@@ -527,9 +524,9 @@ Apache Spark is a distributed processing framework used to process large-scale d
 
 ### **7.5 Spark Performance Optimization**
 
-[Demystifying Apache Spark 3.0. Embrace new Apache Spark features such… | by Şeref Acet | Udemy Tech Blog | Medium](https://images.openai.com/static-rsc-4/hlB3DPj3Ik9M6oOLpqWU6FIbSTBJEdGB19JzXkhm_yj9d8ddqccrJIsCh8wXyW0ha2dSCbgF3pVNIlEexngiKu2MA2YSb9v5Y1QCSATAtAng7xEEA8r_5yBBMFJQE-iwHB7PoQGskGyY73060TzGSU5RSVv5DbqbyXDiURExTfA?purpose=inline)
+<!-- [Demystifying Apache Spark 3.0. Embrace new Apache Spark features such… | by Şeref Acet | Udemy Tech Blog | Medium](https://images.openai.com/static-rsc-4/hlB3DPj3Ik9M6oOLpqWU6FIbSTBJEdGB19JzXkhm_yj9d8ddqccrJIsCh8wXyW0ha2dSCbgF3pVNIlEexngiKu2MA2YSb9v5Y1QCSATAtAng7xEEA8r_5yBBMFJQE-iwHB7PoQGskGyY73060TzGSU5RSVv5DbqbyXDiURExTfA?purpose=inline)
 
-[medium.com](https://medium.com/udemy-engineering/demystifying-apache-spark-3-0-66e420401995?utm_source=chatgpt.com)
+[medium.com](https://medium.com/udemy-engineering/demystifying-apache-spark-3-0-66e420401995?utm_source=chatgpt.com) -->
 
 - Partitioning strategies
 - Repartition vs Coalesce
@@ -582,11 +579,11 @@ Apache Spark is a distributed processing framework used to process large-scale d
 - Cluster deployment
 - Production troubleshooting
 
-# **8. Data Warehousing & ETL Architecture**
+<!-- # 8. Data Warehousing & ETL Architecture
 
 [Enterprise Data Warehouse](https://images.openai.com/static-rsc-4/XIeohY_q00h-2E9Pzg7XcU6rg6wZl6FBqaET6x8OTFpamQ-BiIkCVE1TjfxLyep8YR6AyySka6J4nHXAtXYEJBnNDkAmlnKrQ74ZpracV-m297gflp3tP4sepXDHEBEltx3AOrBTjllM4M7T_-YfDDrL50GqYVz1bdEX-DAEyjg?purpose=inline)
 
-[capellasolutions.com](https://www.capellasolutions.com/blog/enterprise-data-warehouse?utm_source=chatgpt.com)
+[capellasolutions.com](https://www.capellasolutions.com/blog/enterprise-data-warehouse?utm_source=chatgpt.com) -->
 
 ### **8.1 Data Warehousing Fundamentals**
 
@@ -644,13 +641,13 @@ Apache Spark is a distributed processing framework used to process large-scale d
 - Google BigQuery
 - Azure Synapse Analytics
 
-# **9. Cloud Computing**
+# 9. Cloud Computing
 
 Choose One Cloud First
 
-Cloud computing is essential for modern Data Engineering. Learn one platform deeply before exploring others.
+<!-- Cloud computing is essential for modern Data Engineering. Learn one platform deeply before exploring others.
 
-[Mitch's Portfolio](https://images.openai.com/static-rsc-4/kR0GYbQjOEjpGF49dzRf0WXLFyFUhm17eJq28D5F49J19euydxs9_UAZ9_3ZI0sqgmURhdWeUab6YVe5U1OK8pxUBWRGcGQL0rmPD5Ema7mhMyGOV2xl2e3TZ_NhBspDZ81VXaID2dkQH-WcmgLqr6Mmqy-VDnlXVx17zxjk1RE?purpose=inline)
+[Mitch's Portfolio](https://images.openai.com/static-rsc-4/kR0GYbQjOEjpGF49dzRf0WXLFyFUhm17eJq28D5F49J19euydxs9_UAZ9_3ZI0sqgmURhdWeUab6YVe5U1OK8pxUBWRGcGQL0rmPD5Ema7mhMyGOV2xl2e3TZ_NhBspDZ81VXaID2dkQH-WcmgLqr6Mmqy-VDnlXVx17zxjk1RE?purpose=inline) -->
 
 **AWS – Amazon Web Services**
 
@@ -666,7 +663,7 @@ Cloud computing is essential for modern Data Engineering. Learn one platform dee
 - CloudWatch – Monitoring
 - Step Functions – Workflow orchestration
 
-[Data Platform: Building An Azure DataHub | PTR](https://images.openai.com/static-rsc-4/RiVIanZeN7nxMxrl70b-p2IxKQT_AG85l-6O7Ey8p8JqUqqHFJzhkzmfhN6bAo8u0w98R-is8rmELsF3w9Sj7oZxApctNAk0TBtd8K5_ZgdfXX8K8H-8UFOrHABv3pVz1oYXRO-mPcuPZrF5WJkwV_lTuPrv6j5I6Xg7CHOIWE4?purpose=inline)
+<!-- [Data Platform: Building An Azure DataHub | PTR](https://images.openai.com/static-rsc-4/RiVIanZeN7nxMxrl70b-p2IxKQT_AG85l-6O7Ey8p8JqUqqHFJzhkzmfhN6bAo8u0w98R-is8rmELsF3w9Sj7oZxApctNAk0TBtd8K5_ZgdfXX8K8H-8UFOrHABv3pVz1oYXRO-mPcuPZrF5WJkwV_lTuPrv6j5I6Xg7CHOIWE4?purpose=inline) -->
 
 **Microsoft Azure**
 
@@ -681,7 +678,7 @@ Cloud computing is essential for modern Data Engineering. Learn one platform dee
 - Azure Monitor
 - Microsoft Entra ID
 
-[Strala - Delivering Optimal Claim Outcomes](https://images.openai.com/static-rsc-4/ovECQrdMvltNejtF8HGeo7fq6TKhNdX9sjBGslc8S1Y-jxgpt6AO8Qovm61HXKFqzDeCAoyhJpoPayLSHUSWt5Eb1fsNT4JPFSLkrTE5hkzns4YQNICW_sCg4dpha7MdYvNU8W7oCNEA_0SjHlUmcF2SxCk7epHMhD_f21ZuDtw?purpose=inline)
+<!-- [Strala - Delivering Optimal Claim Outcomes](https://images.openai.com/static-rsc-4/ovECQrdMvltNejtF8HGeo7fq6TKhNdX9sjBGslc8S1Y-jxgpt6AO8Qovm61HXKFqzDeCAoyhJpoPayLSHUSWt5Eb1fsNT4JPFSLkrTE5hkzns4YQNICW_sCg4dpha7MdYvNU8W7oCNEA_0SjHlUmcF2SxCk7epHMhD_f21ZuDtw?purpose=inline) -->
 
 **GCP – Google Cloud Platform**
 
@@ -716,13 +713,13 @@ Cloud computing is essential for modern Data Engineering. Learn one platform dee
 - High availability
 - Disaster recovery
 
-# **10. Databricks & Delta Lake**
+# 10. Databricks & Delta Lake
 
 Modern Data Engineering
 
-[What is Databricks? | Databricks | QuickLearnPro](https://images.openai.com/static-rsc-4/RMNB83jqiWcevQKW-rBOt4uULJrV0Pu_j4Fk3eHPBlJv8kPWXcw36uD8wTGB30OyEus5f1Flf4Pca9oDfFtZyKnSX1S-gRLpU9FLzuA4pKW9lF6-iHqFl5MdsomtsdgEMHwrpMLiSU8NsVGaBm_uVqFpeOZYx7onWCBF1rx4NxY?purpose=inline)
+<!-- [What is Databricks? | Databricks | QuickLearnPro](https://images.openai.com/static-rsc-4/RMNB83jqiWcevQKW-rBOt4uULJrV0Pu_j4Fk3eHPBlJv8kPWXcw36uD8wTGB30OyEus5f1Flf4Pca9oDfFtZyKnSX1S-gRLpU9FLzuA4pKW9lF6-iHqFl5MdsomtsdgEMHwrpMLiSU8NsVGaBm_uVqFpeOZYx7onWCBF1rx4NxY?purpose=inline) -->
 
-[quicklearnpro.com](https://quicklearnpro.com/domains/data-analytics/databricks/overview?utm_source=chatgpt.com)
+<!-- [quicklearnpro.com](https://quicklearnpro.com/domains/data-analytics/databricks/overview?utm_source=chatgpt.com) -->
 
 Databricks combines distributed processing, data engineering, analytics, and AI workloads through a lakehouse platform.
 
@@ -807,11 +804,11 @@ Business-ready data
 - Job monitoring
 - Governance and lineage
 
-# **11. Data Pipeline Orchestration – Apache Airflow**
+# 11. Data Pipeline Orchestration – Apache Airflow
 
-[\[Airflow\] Executor의 종류와 사용가이드라인 알아보기(Sequential, Local, Celery, Kubernetes) :: 까치의 일상노트](https://images.openai.com/static-rsc-4/CNh19RCsmDRJILITjpwoSZTz3W6Sf9B2fRADrc47hMpfKx5kcCEv6rz9OttgOJEZJqG6_ainUYr96Ppw97krFD4WKfTGY8_gThBGCxPiKeYS6LE4Q6VjNrcKCckE0HbIvkzPzvTOMt82jn27HursuKFB6OhOlOEsYqcv__m40ZE?purpose=inline)
+<!-- [\[Airflow\] Executor의 종류와 사용가이드라인 알아보기(Sequential, Local, Celery, Kubernetes) :: 까치의 일상노트](https://images.openai.com/static-rsc-4/CNh19RCsmDRJILITjpwoSZTz3W6Sf9B2fRADrc47hMpfKx5kcCEv6rz9OttgOJEZJqG6_ainUYr96Ppw97krFD4WKfTGY8_gThBGCxPiKeYS6LE4Q6VjNrcKCckE0HbIvkzPzvTOMt82jn27HursuKFB6OhOlOEsYqcv__m40ZE?purpose=inline)
 
-[magpienote.tistory.com](https://magpienote.tistory.com/225?utm_source=chatgpt.com)
+[magpienote.tistory.com](https://magpienote.tistory.com/225?utm_source=chatgpt.com) -->
 
 Orchestration manages the execution, scheduling, dependencies, and monitoring of data pipelines.
 
@@ -860,11 +857,11 @@ Orchestration manages the execution, scheduling, dependencies, and monitoring of
 - Idempotent DAG design
 - Production monitoring
 
-# **12. Streaming Data Engineering – Apache Kafka**
-
+# 12. Streaming Data Engineering – Apache Kafka
+<!-- 
 [All things Kafka - DEV Community](https://images.openai.com/static-rsc-4/DqEEx-xDjrg5xHA14DxSX52W9GJHkrUypD-yPUoFpY9KkD5eA8pCHjWW8I54BlPfiagvxaX8lEElYTxs50EEeem53qqfevYzhlpkp6boL7E9CPD5rkGHcNHDkgfd-AKMLzUnihPTo3CSJ-X1XPWUaQAlBORYa1hIhbB9zzW5SZY?purpose=inline)
 
-[dev.to](https://dev.to/alamfatima1999/all-things-kafka-3cdb?utm_source=chatgpt.com)
+[dev.to](https://dev.to/alamfatima1999/all-things-kafka-3cdb?utm_source=chatgpt.com) -->
 
 Streaming systems process data continuously rather than waiting for scheduled batch jobs.
 
@@ -918,11 +915,11 @@ Streaming systems process data continuously rather than waiting for scheduled ba
 - Kafka integration
 - Real-time ETL pipelines
 
-# **13. dbt – Data Build Tool**
+# 13. dbt – Data Build Tool
 
-[dbt Explained: The Data Transformation Tool That Rewired How We Think About Analytics Engineering | CloudRPS](https://images.openai.com/static-rsc-4/o_1khuRiaBukQs5btnik8J2daDADPEGt6l1Ii4Y2hicDsAPjc0Y45BbycbBEOpf8WXAECsPu3b79m8AHZbVvCuEGxtTfbWBSp79gLZrlU3P0V0OVnYwHOZzF_ZKqX5Jep1N9rYdgBq4wSI7oM4s_KUaoyrsTsPwVJsuPAGy4O5E?purpose=inline)
+<!-- [dbt Explained: The Data Transformation Tool That Rewired How We Think About Analytics Engineering | CloudRPS](https://images.openai.com/static-rsc-4/o_1khuRiaBukQs5btnik8J2daDADPEGt6l1Ii4Y2hicDsAPjc0Y45BbycbBEOpf8WXAECsPu3b79m8AHZbVvCuEGxtTfbWBSp79gLZrlU3P0V0OVnYwHOZzF_ZKqX5Jep1N9rYdgBq4wSI7oM4s_KUaoyrsTsPwVJsuPAGy4O5E?purpose=inline)
 
-[cloudrps.com](https://cloudrps.com/blog/dbt-data-transformation-modern-analytics/?utm_source=chatgpt.com)
+[cloudrps.com](https://cloudrps.com/blog/dbt-data-transformation-modern-analytics/?utm_source=chatgpt.com) -->
 
 dbt helps Data Engineers and Analytics Engineers transform data using SQL and manage transformation workflows.
 
@@ -967,11 +964,11 @@ dbt helps Data Engineers and Analytics Engineers transform data using SQL and ma
 - dbt with BigQuery
 - dbt with Databricks
 
-# **14. DevOps, Docker & CI/CD**
+# 14. DevOps, Docker & CI/CD
 
-[What is DevOps? - Telelink Business Services](https://images.openai.com/static-rsc-4/3hvehWbCBtNYXm4qEgc79UF3t_d-Jobjvis_f4iL6oxGgCzXjN3rhjnuCx5FqxIrftH1B02d3MPOBzfnaxPIk5ZPG5NMnqB3QExknE_lJZkesfQNtTGBbrW7Bbe7Rt3okYJ9rcejGOpkiQzmoepcj9ptY61HR8A8Zzcc4bIRyV4?purpose=inline)
+<!-- [What is DevOps? - Telelink Business Services](https://images.openai.com/static-rsc-4/3hvehWbCBtNYXm4qEgc79UF3t_d-Jobjvis_f4iL6oxGgCzXjN3rhjnuCx5FqxIrftH1B02d3MPOBzfnaxPIk5ZPG5NMnqB3QExknE_lJZkesfQNtTGBbrW7Bbe7Rt3okYJ9rcejGOpkiQzmoepcj9ptY61HR8A8Zzcc4bIRyV4?purpose=inline)
 
-[tbs.tech](https://www.tbs.tech/what-and-why-devops/?utm_source=chatgpt.com)
+[tbs.tech](https://www.tbs.tech/what-and-why-devops/?utm_source=chatgpt.com) -->
 
 ### **14.1 Docker**
 
@@ -1006,7 +1003,7 @@ dbt helps Data Engineers and Analytics Engineers transform data using SQL and ma
 - GitLab CI/CD
 - Azure DevOps
 
-### **14.4 Infrastructure as Code**
+### **14.4 Infrastructure as Code
 
 - Terraform
 - Providers
@@ -1018,7 +1015,7 @@ dbt helps Data Engineers and Analytics Engineers transform data using SQL and ma
 - Infrastructure provisioning
 - Terraform with cloud platforms
 
-# **15. Data Quality, Governance & Observability**
+# 15. Data Quality, Governance & Observability
 
 These concepts distinguish a basic ETL developer from a production-ready Data Engineer.
 
@@ -1073,7 +1070,7 @@ These concepts distinguish a basic ETL developer from a production-ready Data En
 - Apache Atlas
 - Monte Carlo
 
-# **16. Advanced Data Engineering & System Design**
+# 16. Advanced Data Engineering & System Design
 
 Advanced Level
 
@@ -1151,7 +1148,7 @@ This section is important for senior-level Data Engineer and Data Architect inte
 - Capacity planning
 - Security architecture
 
-# **17. AI & Modern Data Engineering**
+# 17. AI & Modern Data Engineering
 
 Emerging Skills – 2027
 
@@ -1197,11 +1194,11 @@ AI is increasingly becoming part of modern data platforms. Data Engineers should
 - Pinecone
 - pgvector
 
-# **18. Real-World Data Engineering Projects**
+# 18. Real-World Data Engineering Projects
 
 Theory alone is not enough. Build projects that demonstrate your ability to design and implement end-to-end pipelines.
 
-[Medium](https://images.openai.com/static-rsc-4/qM8fSOWC21-gcqzPjXrLS4-5xNv2MobmvHjialtBXIYJO79_bSzsfNjKkwlSkGsaULIyZ4jKHB-P4clzNyR_P3djLpv0Froe6egXiFfzgWo3-QyU2P_8zTdSim-gWQEozuFPu12WiykxU0iAOgES6tASAy6j2xKma8WInvLR7S4?purpose=inline)
+<!-- [Medium](https://images.openai.com/static-rsc-4/qM8fSOWC21-gcqzPjXrLS4-5xNv2MobmvHjialtBXIYJO79_bSzsfNjKkwlSkGsaULIyZ4jKHB-P4clzNyR_P3djLpv0Froe6egXiFfzgWo3-QyU2P_8zTdSim-gWQEozuFPu12WiykxU0iAOgES6tASAy6j2xKma8WInvLR7S4?purpose=inline) -->
 
 ### **Project 1 — End-to-End ETL Pipeline**
 
@@ -1211,7 +1208,7 @@ Theory alone is not enough. Build projects that demonstrate your ability to desi
 - Implement incremental loading.
 - Add logging and validation.
 
-[The "Medallion Architecture" Pioneered by Databricks Is Just a Floor Plan. It is Not an Architecture of Data Platform. I Never Was.   My mentor Dan L. from DataVaultAlliance say: “The Medallion… | Martin Šafránek | 30 comments](https://images.openai.com/static-rsc-4/F3HTlSDHNdORyeuuAtB9Vlg02DEtMRVlNWbxB0WRaf8GJ7xQ1li6ez70eiFItY6p7C-6QlPk9ysOYebJinWQL7_gh1lLqyYhDqTj88Bg8GMfNcmqGxhxs-JFceTto4qaczW-jIbvAfdhP1a0yTuL82QT9d1JqLfgMKTi-gkTOCg?purpose=inline)
+<!-- [The "Medallion Architecture" Pioneered by Databricks Is Just a Floor Plan. It is Not an Architecture of Data Platform. I Never Was.   My mentor Dan L. from DataVaultAlliance say: “The Medallion… | Martin Šafránek | 30 comments](https://images.openai.com/static-rsc-4/F3HTlSDHNdORyeuuAtB9Vlg02DEtMRVlNWbxB0WRaf8GJ7xQ1li6ez70eiFItY6p7C-6QlPk9ysOYebJinWQL7_gh1lLqyYhDqTj88Bg8GMfNcmqGxhxs-JFceTto4qaczW-jIbvAfdhP1a0yTuL82QT9d1JqLfgMKTi-gkTOCg?purpose=inline) -->
 
 ### **Project 2 — Medallion Architecture**
 
@@ -1221,7 +1218,7 @@ Theory alone is not enough. Build projects that demonstrate your ability to desi
 - Add data quality checks.
 - Maintain historical records.
 
-[Streaming Architecture with Apache Spark and Kafka](https://images.openai.com/static-rsc-4/c7dFTjGmR7N6BvrhepPA8l4G8nPMo9d33dSP4oRyEpgmCt0t1yCK0Bfw6x6uHJOh5J-LV52nKLuKA7y1pBEscszaThNGhPHa4Dj0_oYpafcn-m_usnQEgM591N0klc7ZsPMrE3Ppj1GHVH9lE_VFhheGc38LHkDJHylVOgU4tTc?purpose=inline)
+<!-- [Streaming Architecture with Apache Spark and Kafka](https://images.openai.com/static-rsc-4/c7dFTjGmR7N6BvrhepPA8l4G8nPMo9d33dSP4oRyEpgmCt0t1yCK0Bfw6x6uHJOh5J-LV52nKLuKA7y1pBEscszaThNGhPHa4Dj0_oYpafcn-m_usnQEgM591N0klc7ZsPMrE3Ppj1GHVH9lE_VFhheGc38LHkDJHylVOgU4tTc?purpose=inline) -->
 
 ### **Project 3 — Real-Time Streaming**
 
@@ -1231,7 +1228,7 @@ Theory alone is not enough. Build projects that demonstrate your ability to desi
 - Checkpointing.
 - Store real-time results.
 
-[GitHub - dogukannulu/aws_end_to_end_streaming_pipeline: An AWS Data Engineering End-to-End Project (Glue, Lambda, Kinesis, Redshift, QuickSight, Athena, EC2, S3)](https://images.openai.com/static-rsc-4/Ydnd4NOieX3satDobnfTFYWMaxDtQLoCsQenigdHE6uPRHoj06Zo8Mp7o9B29H07G-ofEZ9-4FHjCJRcYtE7mDtCQX8hHYBPXDPAVVfHIwXD6abFYiiyROmjl01HrRQNKgYEPSHkhEFZDtSTMu8-cB3NoojZK4uKY9uHnxVCiFE?purpose=inline)
+<!-- [GitHub - dogukannulu/aws_end_to_end_streaming_pipeline: An AWS Data Engineering End-to-End Project (Glue, Lambda, Kinesis, Redshift, QuickSight, Athena, EC2, S3)](https://images.openai.com/static-rsc-4/Ydnd4NOieX3satDobnfTFYWMaxDtQLoCsQenigdHE6uPRHoj06Zo8Mp7o9B29H07G-ofEZ9-4FHjCJRcYtE7mDtCQX8hHYBPXDPAVVfHIwXD6abFYiiyROmjl01HrRQNKgYEPSHkhEFZDtSTMu8-cB3NoojZK4uKY9uHnxVCiFE?purpose=inline) -->
 
 ### **Project 4 — Cloud Data Engineering**
 
@@ -1241,7 +1238,7 @@ Theory alone is not enough. Build projects that demonstrate your ability to desi
 - Monitoring and automation.
 - IAM and security.
 
-[liveBook · Manning](https://images.openai.com/static-rsc-4/TY58ylDzgVp6EpIF8oGFZ4ED3mNZK-KRd5CrUGIEMBS8ZXO6yXp17Unq-ffvmMN5wbmUpwwRTSc1jPVvDQVxIAbXrrOOYmF_UnInFM-a7S1m9V9OKgSMQpw0ToYZWR1kIhimaBGdGEASf1fI8qekSaqIPc5L5IEEPq18ik3ggGw?purpose=inline)
+<!-- [liveBook · Manning](https://images.openai.com/static-rsc-4/TY58ylDzgVp6EpIF8oGFZ4ED3mNZK-KRd5CrUGIEMBS8ZXO6yXp17Unq-ffvmMN5wbmUpwwRTSc1jPVvDQVxIAbXrrOOYmF_UnInFM-a7S1m9V9OKgSMQpw0ToYZWR1kIhimaBGdGEASf1fI8qekSaqIPc5L5IEEPq18ik3ggGw?purpose=inline) -->
 
 ### **Project 5 — Automated Data Pipeline**
 
@@ -1251,7 +1248,7 @@ Theory alone is not enough. Build projects that demonstrate your ability to desi
 - Implement dependencies.
 - Add failure notifications.
 
-[4 Database Schema Examples for Various Applications | Airbyte](https://images.openai.com/static-rsc-4/sypTcCcKkLpXZ09_4rwDYIx5OixhuWmr5257Nr3zZJURqh8PZfdDRnLC79MYCyFjKf9b4FEl-TqpZW3jwlTaoB0CKOvqFq6poPGZfpGqFwaIwoGrvYMs2yJyfAlYNTWd0PONwERVhC0q2HH_LyvWVH13RHUyZWz413gAkpGXEAk?purpose=inline)
+<!-- [4 Database Schema Examples for Various Applications | Airbyte](https://images.openai.com/static-rsc-4/sypTcCcKkLpXZ09_4rwDYIx5OixhuWmr5257Nr3zZJURqh8PZfdDRnLC79MYCyFjKf9b4FEl-TqpZW3jwlTaoB0CKOvqFq6poPGZfpGqFwaIwoGrvYMs2yJyfAlYNTWd0PONwERVhC0q2HH_LyvWVH13RHUyZWz413gAkpGXEAk?purpose=inline) -->
 
 ### **Project 6 — Data Warehouse Development**
 
@@ -1261,7 +1258,7 @@ Theory alone is not enough. Build projects that demonstrate your ability to desi
 - Optimize SQL queries.
 - Build analytical datasets.
 
-[Building A Ci/cd Pipeline For Python Applications Using Github Actions  – peerdh.com](https://images.openai.com/static-rsc-4/QQet9BPOPCRvMTBiJAFk-J9itwRW4SvwLfj3Nr922xhNwbTNW_K9T-G6rX-pBTtaD6I7a65-WuwTYTXjYC55kaaGNeWsvFG7c-ge_t_taolJLmc3B2ozHSFhtdPJOMHPyhiuTq2SYCveEZsBmmZedxUWcEL6t_GqPFZKUs77DfU?purpose=inline)
+<!-- [Building A Ci/cd Pipeline For Python Applications Using Github Actions  – peerdh.com](https://images.openai.com/static-rsc-4/QQet9BPOPCRvMTBiJAFk-J9itwRW4SvwLfj3Nr922xhNwbTNW_K9T-G6rX-pBTtaD6I7a65-WuwTYTXjYC55kaaGNeWsvFG7c-ge_t_taolJLmc3B2ozHSFhtdPJOMHPyhiuTq2SYCveEZsBmmZedxUWcEL6t_GqPFZKUs77DfU?purpose=inline) -->
 
 ### **Project 7 — CI/CD for Data Pipelines**
 
@@ -1271,7 +1268,7 @@ Theory alone is not enough. Build projects that demonstrate your ability to desi
 - Configure GitHub Actions.
 - Deploy pipelines.
 
-[Medium](https://images.openai.com/static-rsc-4/7rKse9WLU3zoMuuEEpSS1xQzKawHM1C4jw8LFWN7eN_e_sDmDn-hiBFF35K1d-dLQDp8w9KLk56Uca4NOJI-890CD-zeqQVtCxnbiCIoRobqi90Dhm30p_jUMwChbQWfmGiO02z3cxs-RQLIPB5g8sIC3Jpv8Obhj3mLsorSKfs?purpose=inline)
+<!-- [Medium](https://images.openai.com/static-rsc-4/7rKse9WLU3zoMuuEEpSS1xQzKawHM1C4jw8LFWN7eN_e_sDmDn-hiBFF35K1d-dLQDp8w9KLk56Uca4NOJI-890CD-zeqQVtCxnbiCIoRobqi90Dhm30p_jUMwChbQWfmGiO02z3cxs-RQLIPB5g8sIC3Jpv8Obhj3mLsorSKfs?purpose=inline) -->
 
 ### **Project 8 — AI Data Engineering Pipeline**
 
@@ -1281,7 +1278,7 @@ Theory alone is not enough. Build projects that demonstrate your ability to desi
 - Store vectors.
 - Implement a basic RAG pipeline.
 
-# **19. Six-Month Data Engineer Learning Plan**
+# 19. Six-Month Data Engineer Learning Plan
 
 | Month | Learning focus                          | Expected outcome     |
 | ----- | --------------------------------------- | -------------------- |
@@ -1294,7 +1291,7 @@ Theory alone is not enough. Build projects that demonstrate your ability to desi
 
 > **Important:** Six months is an intensive learning target, not a guarantee of job readiness. Your timeline depends on your starting level and practical experience.
 
-# **20. Data Engineer Interview Preparation**
+# 20. Data Engineer Interview Preparation
 
 Prepare across all major technical areas.
 
@@ -1330,7 +1327,7 @@ Prepare across all major technical areas.
 - Build a CDC-based architecture.
 - Troubleshoot a failed production pipeline.
 
-# **21. Recommended Official Learning Resources**
+# 21. Recommended Official Learning Resources
 
 | Technology | Learning resource                                                                                |
 | ---------- | ------------------------------------------------------------------------------------------------ |
