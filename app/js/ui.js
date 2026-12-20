@@ -9,6 +9,7 @@ function showLoader(message = 'Loading...') {
     if (!loader) return;
     const label = loader.querySelector('p');
     if (label) label.textContent = message;
+    loader.setAttribute('aria-hidden', 'false');
     loader.classList.add('active');
 }
 
@@ -16,6 +17,7 @@ function hideLoader() {
     const loader = document.getElementById('globalLoader');
     if (!loader) return;
     loader.classList.remove('active');
+    loader.setAttribute('aria-hidden', 'true');
 }
 
 function sleep(ms) {

@@ -3,23 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Study Portal Login</title>
+    <meta name="description" content="Sign in to the Study Portal to manage learning resources, certifications, projects, and profile information.">
+    <title>Sign In | Study Portal</title>
     <link rel="stylesheet" href="css/style.css">
     <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
 <body class="auth-page">
 
-<div class="loader-overlay" id="globalLoader">
+<div class="loader-overlay" id="globalLoader" role="status" aria-live="polite" aria-hidden="true">
     <div class="loader"></div>
     <p>Preparing your study portal...</p>
 </div>
 
 <div class="auth-grid">
 
-    <section class="auth-panel">
+    <section class="auth-panel" aria-labelledby="auth-heading">
         <div class="hero-badge">Study Portal</div>
-        <h1>Welcome to your learning hub</h1>
-        <p>Login to access courses, profile details, postal address management, certifications, projects and study resources.</p>
+        <h1 id="auth-heading">Welcome to your learning hub</h1>
+        <p>Sign in to organize your study resources, certifications, projects, and personal learning progress.</p>
 
         <div class="hero-features">
             <div>
@@ -37,17 +38,23 @@
         </div>
     </section>
 
-    <section class="auth-card">
+    <section class="auth-card" aria-labelledby="signin-heading">
         <div class="auth-card-header">
-            <h2>Sign in to your Study Network</h2>
-            <p>Access your notes, videos, certifications, and personal study dashboard.</p>
+            <h2 id="signin-heading">Sign in to your account</h2>
+            <p>Continue to your notes, certifications, projects, and study dashboard.</p>
         </div>
 
-        <div class="form-content">
-            <input type="email" id="email" placeholder="Email address">
-            <input type="password" id="password" placeholder="Password">
+        <form class="form-content" id="loginForm">
+            <div class="form-field">
+                <label for="email">Email address</label>
+                <input type="email" id="email" name="email" autocomplete="email" placeholder="you@example.com" required>
+            </div>
+            <div class="form-field">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" autocomplete="current-password" placeholder="Enter your password" required>
+            </div>
 
-            <button class="primary-button" onclick="login()">Login</button>
+            <button class="primary-button" type="submit">Sign in</button>
 
             <div class="separator">OR</div>
 
@@ -69,7 +76,7 @@
                 <a href="forgot-password.html">Forgot password?</a>
                 <a href="signup.html">Create account</a>
             </div>
-        </div>
+        </form>
     </section>
 
 </div>
