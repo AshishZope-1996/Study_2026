@@ -1,3 +1,15 @@
+
+
+<div class="pdf-banner">
+  <!-- <img src="./Databricks-Logo-768x432.png" alt="Databricks logo"> -->
+  <div>
+    <div class="pdf-banner-title">SQL Interview Questions &amp; Answers</div>
+    <!-- <div class="pdf-banner-sub">APACHE SPARK &bull; DELTA LAKE &bull; DATA ENGINEERING</div> -->
+    
+  </div>
+</div>
+
+
 ## 1. Find the Second Highest Salary
 
 **Scenario:** In HR departments, it's common to identify the second-highest earner for promotion decisions or salary benchmarking. This query helps find the person earning the second-highest salary without duplicates or considering ties.
